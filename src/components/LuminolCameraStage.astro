@@ -62,6 +62,7 @@ const tabs = isZh
               alt="Panasonic LUMIX DC-S5 Interactive Rear Simulator"
               class="w-full h-auto block object-contain drop-shadow-[0_32px_60px_rgba(0,0,0,0.85)] pointer-events-none"
               loading="lazy"
+              decoding="async"
             />
 
             <!-- Pixel-Locked Live 3:2 Camera LCD Screen -->
@@ -72,16 +73,20 @@ const tabs = isZh
               <!-- Base Image Layer (V-Log / SDR / Full 3:2 Frame) -->
               <img
                 id="lcd-img-base"
-                src="/images/sample-scene.jpg"
+                src="/images/sample-scene.webp"
                 alt="DC-S5 Live View Base"
+                loading="lazy"
+                decoding="async"
                 class="absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-300 pointer-events-none"
               />
 
               <!-- Graded Overlay Layer (Clipped for LUT Split) -->
               <img
                 id="lcd-img-graded"
-                src="/images/sample-scene.jpg"
+                src="/images/sample-scene.webp"
                 alt="DC-S5 Live View Graded"
+                loading="lazy"
+                decoding="async"
                 class="absolute inset-0 h-full w-full object-cover transition-[filter,opacity] duration-200 pointer-events-none"
               />
 
@@ -90,6 +95,8 @@ const tabs = isZh
                 id="lcd-img-real-hdr"
                 src="/images/sample-scene-hdr.jpg"
                 alt="DC-S5 Real Ultra HDR Gain Map Output"
+                loading="lazy"
+                decoding="async"
                 style="dynamic-range-limit: no-limit;"
                 class="hidden absolute inset-0 h-full w-full object-cover pointer-events-none"
               />

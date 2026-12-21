@@ -3,8 +3,10 @@ import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://lumimod.github.io',
+  site: 'https://lumimod.win',
   output: 'static',
+  compressHTML: true,
+  prefetch: true,
   integrations: [
     starlight({
       title: 'LumiMod Docs',
