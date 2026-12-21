@@ -75,23 +75,26 @@ const isActive = (href: string, key: string) => {
     <header class="fixed inset-x-0 top-2.5 sm:top-3.5 z-50 px-3 sm:px-6 pointer-events-none">
       <div
         id="floating-nav"
-        class="floating-nav pointer-events-auto mx-auto flex h-11 sm:h-12 max-w-[920px] items-center justify-between rounded-full px-2.5 sm:px-4"
+        class="floating-nav pointer-events-auto mx-auto flex h-11 sm:h-12 items-center justify-between rounded-full px-2.5 sm:px-4"
       >
-        <a href={localizePath('/', locale)} class="pl-1 focus:outline-none">
+        <a href={localizePath('/', locale)} class="pl-0.5 sm:pl-1 focus:outline-none transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]">
           <LumiModLogo variant="badge" />
         </a>
 
-        <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <nav id="desktop-nav" class="relative hidden md:flex items-center gap-1" aria-label="Main navigation">
+          <span id="nav-slider-pill" class="nav-slider-pill" aria-hidden="true"></span>
           {navItems.map((item) => {
             const active = isActive(item.href, item.key);
             return (
               <a
                 href={item.href}
+                data-nav-item
+                data-active={active ? 'true' : 'false'}
                 class:list={[
-                  'rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors',
+                  'relative z-10 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200',
                   active
-                    ? 'bg-[var(--text-primary)]/12 text-[var(--text-primary)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--text-primary)]/6',
+                    ? 'text-[var(--text-primary)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
                 ]}
               >
                 {item.label}
@@ -100,11 +103,11 @@ const isActive = (href: string, key: string) => {
           })}
         </nav>
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 sm:gap-1.5">
           <a
             href={switchUrl}
             title={t.langSwitchTitle}
-            class="inline-flex h-8 items-center justify-center rounded-full px-2.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)] transition-colors hover:bg-[var(--text-primary)]/8 hover:text-[var(--text-primary)]"
+            class="inline-flex h-8 items-center justify-center rounded-full px-2 sm:px-2.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--text-primary)]/8 hover:text-[var(--text-primary)] active:scale-95"
           >
             {t.langSwitch}
           </a>
@@ -113,7 +116,7 @@ const isActive = (href: string, key: string) => {
             id="theme-toggle"
             type="button"
             aria-label={t.theme.toLight}
-            class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--text-primary)]/8 hover:text-[var(--text-primary)] cursor-pointer"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--text-primary)]/8 hover:text-[var(--text-primary)] active:scale-90 cursor-pointer"
           >
             <svg id="icon-sun" class="h-3.5 w-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="12" cy="12" r="4" />
@@ -124,35 +127,38 @@ const isActive = (href: string, key: string) => {
             </svg>
           </button>
 
+          <!-- GitHub always visible across all viewports (icon on mobile, icon + label on sm+) -->
           <a
             href="https://github.com/LumiMod"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LumiMod on GitHub"
-            class="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            class="inline-flex h-8 w-8 sm:w-auto items-center justify-center gap-1.5 rounded-full border border-[var(--border-subtle)] sm:px-3 font-mono text-[11px] text-[var(--text-secondary)] transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--text-primary)]/6 hover:text-[var(--text-primary)] active:scale-95"
           >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
             </svg>
-            GitHub
+            <span class="hidden sm:inline">GitHub</span>
           </a>
 
-          <!-- Mobile menu button -->
+          <!-- Morphing mobile menu button -->
           <button
             id="mobile-menu-btn"
             type="button"
             aria-label="Toggle menu"
-            class="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)]"
+            aria-expanded="false"
+            class="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--text-primary)]/8 hover:text-[var(--text-primary)] cursor-pointer"
           >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M4 7h16M4 17h16" />
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line class="menu-bar menu-bar-top" x1="4" y1="7" x2="20" y2="7" />
+              <line class="menu-bar menu-bar-bot" x1="4" y1="17" x2="20" y2="17" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Mobile drawer -->
-      <div id="mobile-menu" class="hidden pointer-events-auto md:hidden mx-auto mt-2 max-w-[920px] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 backdrop-blur-xl px-4 py-3 shadow-2xl">
+      <!-- Animated Mobile drawer -->
+      <div id="mobile-menu" class="mobile-drawer md:hidden mx-auto mt-2 max-w-[920px] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 backdrop-blur-xl px-4 py-3 shadow-2xl">
         <div class="flex flex-col gap-1">
           {navItems.map((item) => {
             const active = isActive(item.href, item.key);
@@ -170,14 +176,6 @@ const isActive = (href: string, key: string) => {
               </a>
             );
           })}
-          <a
-            href="https://github.com/LumiMod"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-1 border-t border-[var(--border-subtle)] px-3 pt-3 pb-1.5 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-          >
-            github.com/LumiMod ↗
-          </a>
         </div>
       </div>
     </header>
@@ -265,21 +263,64 @@ const isActive = (href: string, key: string) => {
           root.classList.toggle('light', nextLight);
           localStorage.setItem('lumimod-theme', nextLight ? 'light' : 'dark');
           syncIcons();
+          const activeIcon = nextLight ? sun : moon;
+          if (activeIcon) {
+            activeIcon.classList.remove('theme-icon-pop');
+            void activeIcon.offsetWidth;
+            activeIcon.classList.add('theme-icon-pop');
+          }
         });
 
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+        const setDrawer = (open) => {
+          mobileMenu?.classList.toggle('is-open', open);
+          mobileBtn?.classList.toggle('is-open', open);
+          mobileBtn?.setAttribute('aria-expanded', String(open));
+        };
         mobileBtn?.addEventListener('click', (e) => {
           e.stopPropagation();
-          mobileMenu?.classList.toggle('hidden');
+          setDrawer(!mobileMenu?.classList.contains('is-open'));
         });
         document.addEventListener('click', (e) => {
-          if (mobileMenu && !mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target)) {
-            mobileMenu.classList.add('hidden');
+          if (mobileMenu?.classList.contains('is-open') && !mobileMenu.contains(e.target)) {
+            setDrawer(false);
           }
         });
 
+        // Sliding magnetic pill indicator inside desktop nav
+        const desktopNav = document.getElementById('desktop-nav');
+        const sliderPill = document.getElementById('nav-slider-pill');
+        const navLinks = Array.from(document.querySelectorAll('[data-nav-item]'));
+        const activeLink = navLinks.find((el) => el.getAttribute('data-active') === 'true');
+
+        function movePill(target) {
+          if (!sliderPill || !desktopNav || !target) return;
+          const navRect = desktopNav.getBoundingClientRect();
+          const rect = target.getBoundingClientRect();
+          sliderPill.style.width = `${rect.width}px`;
+          sliderPill.style.transform = `translateX(${rect.left - navRect.left}px)`;
+          sliderPill.style.opacity = '1';
+        }
+
+        if (activeLink) {
+          requestAnimationFrame(() => movePill(activeLink));
+          window.addEventListener('resize', () => movePill(activeLink));
+        }
+        navLinks.forEach((link) => {
+          link.addEventListener('pointerenter', () => movePill(link));
+        });
+        desktopNav?.addEventListener('pointerleave', () => {
+          if (activeLink) movePill(activeLink);
+          else if (sliderPill) sliderPill.style.opacity = '0';
+        });
+
         const nav = document.getElementById('floating-nav');
+        nav?.addEventListener('pointermove', (e) => {
+          const rect = nav.getBoundingClientRect();
+          nav.style.setProperty('--nav-mx', `${e.clientX - rect.left}px`);
+        });
+
         const progressBar = document.getElementById('scroll-progress-bar');
         const onScroll = () => {
           nav?.classList.toggle('is-scrolled', window.scrollY > 24);

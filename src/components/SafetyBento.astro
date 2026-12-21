@@ -20,15 +20,15 @@ const isZh = locale === 'zh';
 
         <ul class="space-y-3.5 border-t border-[var(--border-subtle)] pt-5 text-[14.5px] text-[var(--text-secondary)]">
           <li class="flex items-center gap-3">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-primary)]"></span>
             <span>{isZh ? '拔掉 SD 卡重启，立刻恢复原厂状态' : 'Eject SD card and reboot for stock'}</span>
           </li>
           <li class="flex items-center gap-3">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-primary)]"></span>
             <span>{isZh ? '随时可刷回官方 V2.90 固件' : 'Flash official Panasonic V2.90 back anytime'}</span>
           </li>
           <li class="flex items-center gap-3">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-primary)]"></span>
             <span>{isZh ? '安装前强制备份，零触碰出厂校准' : 'Mandatory backup; factory calibration untouched'}</span>
           </li>
         </ul>
@@ -36,11 +36,11 @@ const isZh = locale === 'zh';
 
       <!-- Right: Physical Camera SD-Slot Cross-Section Eject Interactive Demo -->
       <div class="lg:col-span-7">
-        <div class="spotlight-card rounded-2xl border border-[var(--border-subtle)] bg-[#08080a] p-4 sm:p-8">
+        <div class="spotlight-card rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
             <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11.5px]">
-              <span id="slot-led" class="h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
-              <span id="slot-status-text" class="text-white">
+              <span id="slot-led" class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+              <span id="slot-status-text" class="text-[var(--text-primary)]">
                 {isZh ? 'Luminol 已激活（LUT · 6K · HDR）' : 'Luminol Active (LUT · 6K · HDR)'}
               </span>
             </div>
@@ -48,7 +48,7 @@ const isZh = locale === 'zh';
             <button
               id="slot-eject-btn"
               type="button"
-              class="rounded-full bg-white px-3.5 sm:px-4 py-1.5 text-[11.5px] sm:text-[12px] font-medium text-black transition-transform active:scale-95 cursor-pointer"
+              class="rounded-full bg-[var(--text-primary)] px-3.5 sm:px-4 py-1.5 text-[11.5px] sm:text-[12px] font-medium text-[var(--bg-base)] transition-transform active:scale-95 cursor-pointer"
             >
               {isZh ? '拔出 SD 卡' : 'Eject SD Card'}
             </button>
@@ -143,11 +143,11 @@ const isZh = locale === 'zh';
         btn.textContent = inserted
           ? isZh ? '拔出 SD 卡' : 'Eject SD Card'
           : isZh ? '插回 SD 卡' : 'Insert SD Card';
-        btn.classList.toggle('bg-white', inserted);
-        btn.classList.toggle('text-black', inserted);
+        btn.classList.toggle('bg-[var(--text-primary)]', inserted);
+        btn.classList.toggle('text-[var(--bg-base)]', inserted);
         btn.classList.toggle('border', !inserted);
-        btn.classList.toggle('border-white/25', !inserted);
-        btn.classList.toggle('text-white', !inserted);
+        btn.classList.toggle('border-[var(--border-strong)]', !inserted);
+        btn.classList.toggle('text-[var(--text-primary)]', !inserted);
       }
       if (led) {
         led.className = inserted

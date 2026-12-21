@@ -23,7 +23,7 @@ const tabs = isZh
     ];
 ---
 
-<section id="luminol-stage" class="border-t border-[var(--border-subtle)] bg-[#050506]">
+<section id="luminol-stage" class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)]">
   <div class="reveal mx-auto max-w-[1240px] px-4 sm:px-10 py-16 sm:py-28">
     <!-- Section Header -->
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -283,12 +283,12 @@ const tabs = isZh
               class:list={[
                 'stage-tab-btn rounded-lg px-3.5 py-2.5 text-left transition-all duration-200 cursor-pointer',
                 i === 0
-                  ? 'bg-white text-black'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.04]',
+                  ? 'bg-[var(--text-primary)] text-[var(--bg-base)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]',
               ]}
             >
               <div class="text-[13.5px] font-medium leading-tight">{tab.label}</div>
-              <div class:list={['mt-0.5 font-mono text-[10px]', i === 0 ? 'text-black/60' : 'text-[var(--text-muted)]']}>
+              <div class:list={['mt-0.5 font-mono text-[10px]', i === 0 ? 'opacity-65' : 'text-[var(--text-muted)]']}>
                 {tab.code}
               </div>
             </button>
@@ -313,7 +313,7 @@ const tabs = isZh
               {isZh ? '切换机内 LUT 风格' : 'SELECT LUT PROFILE'}
             </div>
             <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
-              <button type="button" data-lut-preset="2383" class="lut-preset-btn rounded-lg border border-white bg-white px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] font-medium text-black cursor-pointer transition-colors">
+              <button type="button" data-lut-preset="2383" class="lut-preset-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] font-medium text-[var(--bg-base)] cursor-pointer transition-colors">
                 Kodak 2383
               </button>
               <button type="button" data-lut-preset="chrome" class="lut-preset-btn rounded-lg border border-[var(--border-subtle)] px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors">
@@ -336,7 +336,7 @@ const tabs = isZh
               min="0"
               max="100"
               value="100"
-              class="w-full accent-white cursor-pointer"
+              class="w-full accent-[var(--text-primary)] cursor-pointer"
             />
           </div>
         </div>
@@ -366,10 +366,10 @@ const tabs = isZh
             <button
               type="button"
               data-hdr-mode="hdr"
-              class="hdr-mode-btn rounded-lg border border-white bg-white px-4 py-3 text-left transition-colors cursor-pointer"
+              class="hdr-mode-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 text-left transition-colors cursor-pointer"
             >
-              <div class="text-xs font-medium text-black">{isZh ? 'Luminol HDR' : 'Luminol HDR'}</div>
-              <div class="mt-0.5 font-mono text-[10px] text-black/65">GAIN MAP · +2.4 EV</div>
+              <div class="text-xs font-medium text-[var(--bg-base)]">{isZh ? 'Luminol HDR' : 'Luminol HDR'}</div>
+              <div class="mt-0.5 font-mono text-[10px] text-[var(--bg-base)] opacity-70">GAIN MAP · +2.4 EV</div>
             </button>
           </div>
 
@@ -405,10 +405,10 @@ const tabs = isZh
             <button
               type="button"
               data-og-mode="32"
-              class="og-mode-btn rounded-lg border border-white bg-white px-4 py-3 text-left transition-colors cursor-pointer"
+              class="og-mode-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 text-left transition-colors cursor-pointer"
             >
-              <div class="text-xs font-medium text-black">{isZh ? '6K 3:2 片门全开' : '6K 3:2 Open Gate'}</div>
-              <div class="mt-0.5 font-mono text-[10px] text-black/65">+33% HEIGHT · ∞</div>
+              <div class="text-xs font-medium text-[var(--bg-base)]">{isZh ? '6K 3:2 片门全开' : '6K 3:2 Open Gate'}</div>
+              <div class="mt-0.5 font-mono text-[10px] text-[var(--bg-base)] opacity-70">+33% HEIGHT · ∞</div>
             </button>
           </div>
 
@@ -440,18 +440,18 @@ const tabs = isZh
             <button
               type="button"
               id="toggle-wfm-btn"
-              class="rounded-lg border border-white bg-white px-4 py-3 text-left cursor-pointer transition-colors"
+              class="rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 text-left cursor-pointer transition-colors"
             >
-              <div class="text-xs font-medium text-black">{isZh ? '硬件波形图' : 'HW Waveform'}</div>
-              <div class="mt-0.5 font-mono text-[10px] text-black/65">wfm.s5p · ON</div>
+              <div class="text-xs font-medium text-[var(--bg-base)]">{isZh ? '硬件波形图' : 'HW Waveform'}</div>
+              <div class="mt-0.5 font-mono text-[10px] text-[var(--bg-base)] opacity-70">wfm.s5p · ON</div>
             </button>
             <button
               type="button"
               id="toggle-rec-btn"
-              class="rounded-lg border border-white bg-white px-4 py-3 text-left cursor-pointer transition-colors"
+              class="rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 text-left cursor-pointer transition-colors"
             >
-              <div class="text-xs font-medium text-black">{isZh ? 'REC 录制红框' : 'REC Tally Frame'}</div>
-              <div class="mt-0.5 font-mono text-[10px] text-black/65">cinhud.s5p · ON</div>
+              <div class="text-xs font-medium text-[var(--bg-base)]">{isZh ? 'REC 录制红框' : 'REC Tally Frame'}</div>
+              <div class="mt-0.5 font-mono text-[10px] text-[var(--bg-base)] opacity-70">cinhud.s5p · ON</div>
             </button>
           </div>
         </div>
@@ -609,12 +609,12 @@ const tabs = isZh
         tabs.forEach((t) => {
           const active = t === btn;
           t.setAttribute('aria-selected', String(active));
-          t.classList.toggle('bg-white', active);
-          t.classList.toggle('text-black', active);
+          t.classList.toggle('bg-[var(--text-primary)]', active);
+          t.classList.toggle('text-[var(--bg-base)]', active);
           t.classList.toggle('text-[var(--text-secondary)]', !active);
           const sub = t.querySelector('div:last-child');
           if (sub) {
-            sub.classList.toggle('text-black/60', active);
+            sub.classList.toggle('opacity-65', active);
             sub.classList.toggle('text-[var(--text-muted)]', !active);
           }
         });
@@ -654,9 +654,9 @@ const tabs = isZh
         state.lutPreset = p;
         lutPresetBtns.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('border-white', active);
-          b.classList.toggle('bg-white', active);
-          b.classList.toggle('text-black', active);
+          b.classList.toggle('border-[var(--text-primary)]', active);
+          b.classList.toggle('bg-[var(--text-primary)]', active);
+          b.classList.toggle('text-[var(--bg-base)]', active);
           b.classList.toggle('border-[var(--border-subtle)]', !active);
           b.classList.toggle('text-[var(--text-secondary)]', !active);
         });
@@ -678,14 +678,15 @@ const tabs = isZh
         state.hdrMode = m;
         hdrBtns.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('border-white', active);
-          b.classList.toggle('bg-white', active);
+          b.classList.toggle('border-[var(--text-primary)]', active);
+          b.classList.toggle('bg-[var(--text-primary)]', active);
           b.classList.toggle('border-[var(--border-subtle)]', !active);
           const title = b.querySelector('div:first-child');
           const sub = b.querySelector('div:last-child');
-          title?.classList.toggle('text-black', active);
+          title?.classList.toggle('text-[var(--bg-base)]', active);
           title?.classList.toggle('text-[var(--text-primary)]', !active);
-          sub?.classList.toggle('text-black/65', active);
+          sub?.classList.toggle('text-[var(--bg-base)]', active);
+          sub?.classList.toggle('opacity-70', active);
           sub?.classList.toggle('text-[var(--text-muted)]', !active);
         });
         renderCamera();
@@ -700,14 +701,15 @@ const tabs = isZh
         state.ogMode = m;
         ogBtns.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('border-white', active);
-          b.classList.toggle('bg-white', active);
+          b.classList.toggle('border-[var(--text-primary)]', active);
+          b.classList.toggle('bg-[var(--text-primary)]', active);
           b.classList.toggle('border-[var(--border-subtle)]', !active);
           const title = b.querySelector('div:first-child');
           const sub = b.querySelector('div:last-child');
-          title?.classList.toggle('text-black', active);
+          title?.classList.toggle('text-[var(--bg-base)]', active);
           title?.classList.toggle('text-[var(--text-primary)]', !active);
-          sub?.classList.toggle('text-black/65', active);
+          sub?.classList.toggle('text-[var(--bg-base)]', active);
+          sub?.classList.toggle('opacity-70', active);
           sub?.classList.toggle('text-[var(--text-muted)]', !active);
         });
         renderCamera();
@@ -720,9 +722,9 @@ const tabs = isZh
         if (g === '239') state.guide239 = !state.guide239;
         if (g === '916') state.guide916 = !state.guide916;
         const active = g === '239' ? state.guide239 : state.guide916;
-        btn.classList.toggle('border-white', active);
-        btn.classList.toggle('bg-white', active);
-        btn.classList.toggle('text-black', active);
+        btn.classList.toggle('border-[var(--text-primary)]', active);
+        btn.classList.toggle('bg-[var(--text-primary)]', active);
+        btn.classList.toggle('text-[var(--bg-base)]', active);
         btn.classList.toggle('border-[var(--border-subtle)]', !active);
         btn.classList.toggle('text-[var(--text-secondary)]', !active);
         renderCamera();
@@ -732,16 +734,17 @@ const tabs = isZh
     // Scopes & REC toggles
     function syncScopeBtn(btn, active, labelPrefix) {
       if (!btn) return;
-      btn.classList.toggle('border-white', active);
-      btn.classList.toggle('bg-white', active);
+      btn.classList.toggle('border-[var(--text-primary)]', active);
+      btn.classList.toggle('bg-[var(--text-primary)]', active);
       btn.classList.toggle('border-[var(--border-subtle)]', !active);
       const title = btn.querySelector('div:first-child');
       const sub = btn.querySelector('div:last-child');
-      title?.classList.toggle('text-black', active);
+      title?.classList.toggle('text-[var(--bg-base)]', active);
       title?.classList.toggle('text-[var(--text-primary)]', !active);
       if (sub) {
         sub.textContent = `${labelPrefix} · ${active ? 'ON' : 'OFF'}`;
-        sub.classList.toggle('text-black/65', active);
+        sub.classList.toggle('text-[var(--bg-base)]', active);
+        sub.classList.toggle('opacity-70', active);
         sub.classList.toggle('text-[var(--text-muted)]', !active);
       }
     }
