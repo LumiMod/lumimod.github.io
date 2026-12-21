@@ -1,0 +1,72 @@
+---
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+const faqs = isZh
+  ? [
+      {
+        q: '目前支持哪些松下机型？',
+        a: '现阶段完整适配 Panasonic LUMIX DC-S5 与 DC-S5D（官方固件 V2.90）。未验证版本会自动禁用写入以保护机身。',
+      },
+      {
+        q: '不会用命令行可以安装吗？',
+        a: '可以。直接下载 LumixTool（支持 Windows / macOS / Android OTG），全程图形界面引导备份与安装。',
+      },
+      {
+        q: '拔电池或换卡后功能会失效吗？',
+        a: '使用 LumixTool 免刷机模式时，拔电池会还原为原厂；安装 Luminol 后，只要插着装有插件的 SD 卡就一直有效。',
+      },
+      {
+        q: '以后卖二手或送修能恢复官方固件吗？',
+        a: '可以。拔掉 SD 卡重启即临时恢复原厂；将松下官方 V2.90 固件拷进 SD 卡按常规菜单更新即可彻底刷回。',
+      },
+    ]
+  : [
+      {
+        q: 'Which LUMIX cameras are supported?',
+        a: 'Currently verified on Panasonic LUMIX DC-S5 and DC-S5D (official firmware V2.90). Unverified firmware versions are automatically write-protected.',
+      },
+      {
+        q: 'Do I need to use the command line?',
+        a: 'No. Download LumixTool for Windows, macOS, or Android OTG for guided backup, zero-flash RAM tweaks, and one-click Luminol setup.',
+      },
+      {
+        q: 'Does removing the battery reset my setup?',
+        a: 'In LumixTool zero-flash RAM mode, removing the battery resets to stock. With Luminol installed, plugins stay active whenever your SD card is inserted.',
+      },
+      {
+        q: 'Can I return to 100% official firmware later?',
+        a: 'Yes. Remove the SD card for instant stock behavior, or place official Panasonic V2.90 firmware on an SD card and update normally to uninstall completely.',
+      },
+    ];
+---
+
+<section class="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/30">
+  <div class="reveal mx-auto max-w-[840px] px-4 sm:px-10 py-16 sm:py-24">
+    <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+      {isZh ? '常见问题' : 'Frequently Asked Questions'}
+    </h2>
+
+    <div class="mt-8 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+      {faqs.map((item) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15.5px] font-medium text-[var(--text-primary)]">
+            <span>{item.q}</span>
+            <span class="font-mono text-lg leading-none text-[var(--text-muted)] transition-transform duration-200 group-open:rotate-45">
+              +
+            </span>
+          </summary>
+          <p class="mt-3 pr-8 text-[14px] leading-[1.75] text-[var(--text-secondary)]">
+            {item.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

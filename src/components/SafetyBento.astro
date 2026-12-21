@@ -1,0 +1,192 @@
+---
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+---
+
+<section class="border-t border-[var(--border-subtle)]">
+  <div class="reveal mx-auto max-w-[1200px] px-4 sm:px-10 py-16 sm:py-28">
+    <div class="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12">
+      <!-- Left: Concise 3-Line Safety Promises -->
+      <div class="lg:col-span-5 space-y-5 sm:space-y-6">
+        <div class="space-y-2.5 sm:space-y-3">
+          <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+            {isZh ? '安全承诺' : 'PEACE OF MIND'}
+          </p>
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+            {isZh ? '随时可退回原厂，放心拍你的片。' : 'Always reversible. Shoot without worry.'}
+          </h2>
+        </div>
+
+        <ul class="space-y-4 border-t border-[var(--border-subtle)] pt-6 text-[14.5px]">
+          <li class="flex items-start gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span class="text-[var(--text-secondary)]">
+              <strong class="font-medium text-[var(--text-primary)]">{isZh ? '拔卡即回原厂' : 'Pull SD for stock'}</strong>
+              {isZh ? ' — 插件全在卡里，拔卡重启不留痕迹。' : ' — plugins live on SD; eject and reboot for stock.'}
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span class="text-[var(--text-secondary)]">
+              <strong class="font-medium text-[var(--text-primary)]">{isZh ? '官方固件一键刷回' : 'Official V2.90 restore'}</strong>
+              {isZh ? ' — 送修或出二手时，放入官方固件直接还原。' : ' — flash official Panasonic V2.90 back anytime.'}
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span class="text-[var(--text-secondary)]">
+              <strong class="font-medium text-[var(--text-primary)]">{isZh ? '出厂校准零触碰' : 'Calibration untouched'}</strong>
+              {isZh ? ' — 安装前强制备份，不影响画质与防抖。' : ' — mandatory backup; sensor & IBIS calibration stay intact.'}
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Physical Camera SD-Slot Cross-Section Eject Interactive Demo -->
+      <div class="lg:col-span-7">
+        <div class="spotlight-card rounded-2xl border border-[var(--border-subtle)] bg-[#08080a] p-4 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+            <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11.5px]">
+              <span id="slot-led" class="h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+              <span id="slot-status-text" class="text-white">
+                {isZh ? 'Luminol 已激活（LUT · 6K · HDR）' : 'Luminol Active (LUT · 6K · HDR)'}
+              </span>
+            </div>
+
+            <button
+              id="slot-eject-btn"
+              type="button"
+              class="rounded-full bg-white px-3.5 sm:px-4 py-1.5 text-[11.5px] sm:text-[12px] font-medium text-black transition-transform active:scale-95 cursor-pointer"
+            >
+              {isZh ? '拔出 SD 卡' : 'Eject SD Card'}
+            </button>
+          </div>
+
+          <!-- Interactive Physical SD Slot Housing + Sliding SD Card -->
+          <div class="mt-5 sm:mt-7 flex items-center justify-center py-3 sm:py-4 overflow-hidden">
+            <div class="relative flex items-center w-full max-w-[300px] sm:max-w-[460px] h-28 sm:h-36">
+              <!-- Camera Body Side-Slot Housing (Fixed Left) -->
+              <div class="relative z-20 flex h-28 sm:h-32 w-[136px] sm:w-56 shrink-0 flex-col justify-between rounded-l-2xl rounded-r-md border border-white/20 bg-gradient-to-br from-[#19191f] to-[#0d0d11] p-3 sm:p-4 shadow-[12px_0_32px_rgba(0,0,0,0.8)]">
+                <div class="flex items-center justify-between font-mono text-[8.5px] sm:text-[9.5px] text-zinc-500">
+                  <span>LUMIX DC-S5</span>
+                  <span>SLOT 1</span>
+                </div>
+                <div class="space-y-0.5 sm:space-y-1">
+                  <div id="slot-body-mode" class="text-[12.5px] sm:text-[14px] font-semibold text-white">
+                    {isZh ? '插件模式' : 'Plugin Mode'}
+                  </div>
+                  <div id="slot-body-sub" class="font-mono text-[9px] sm:text-[10px] text-emerald-400">
+                    A:\S5_DK.BIN
+                  </div>
+                </div>
+                <!-- Slot opening groove on right edge -->
+                <span class="absolute right-0 top-1/2 h-16 sm:h-20 w-1.5 -translate-y-1/2 rounded-l bg-black border-l border-white/15"></span>
+              </div>
+
+              <!-- Sliding Physical SD Card (responsive eject distance via CSS class) -->
+              <button
+                id="slot-sd-card"
+                type="button"
+                aria-label="Toggle SD card"
+                class="sd-card-slide relative z-10 -ml-1 flex h-20 sm:h-24 w-[112px] sm:w-40 shrink-0 flex-col justify-between rounded-r-xl rounded-l-sm border border-white/25 bg-gradient-to-r from-[#202028] to-[#141419] px-3 sm:px-4 py-2.5 sm:py-3 text-left shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-wider text-zinc-400">SDXC V90</span>
+                  <span class="h-1.5 w-3.5 sm:w-4 rounded-full bg-white/25"></span>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] sm:text-[12px] font-semibold text-white">LumiMod</div>
+                  <div class="font-mono text-[8px] sm:text-[9px] text-zinc-400">A:\MODS\*.s5p</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sd-card-slide {
+    transform: translateX(-16px);
+  }
+  .sd-card-slide.is-ejected {
+    transform: translateX(36px);
+  }
+  @media (min-width: 640px) {
+    .sd-card-slide {
+      transform: translateX(-18px);
+    }
+    .sd-card-slide.is-ejected {
+      transform: translateX(68px);
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ isZh }}>
+  (function () {
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    let inserted = true;
+    const btn = document.getElementById('slot-eject-btn');
+    const card = document.getElementById('slot-sd-card');
+    const led = document.getElementById('slot-led');
+    const statusText = document.getElementById('slot-status-text');
+    const bodyMode = document.getElementById('slot-body-mode');
+    const bodySub = document.getElementById('slot-body-sub');
+
+    function toggle() {
+      inserted = !inserted;
+      if (card) {
+        card.classList.toggle('is-ejected', !inserted);
+      }
+      if (btn) {
+        btn.textContent = inserted
+          ? isZh ? '拔出 SD 卡' : 'Eject SD Card'
+          : isZh ? '插回 SD 卡' : 'Insert SD Card';
+        btn.classList.toggle('bg-white', inserted);
+        btn.classList.toggle('text-black', inserted);
+        btn.classList.toggle('border', !inserted);
+        btn.classList.toggle('border-white/25', !inserted);
+        btn.classList.toggle('text-white', !inserted);
+      }
+      if (led) {
+        led.className = inserted
+          ? 'h-2 w-2 rounded-full bg-emerald-400'
+          : 'h-2 w-2 rounded-full bg-zinc-400';
+      }
+      if (statusText) {
+        statusText.textContent = inserted
+          ? isZh ? 'Luminol 已激活（LUT · 6K · HDR）' : 'Luminol Active (LUT · 6K · HDR)'
+          : isZh ? '100% 官方原厂 V2.90（零插件加载）' : '100% Stock V2.90 (Zero Plugins)';
+      }
+      if (bodyMode) {
+        bodyMode.textContent = inserted
+          ? isZh ? '插件模式' : 'Plugin Mode'
+          : isZh ? '官方原厂' : 'Factory Stock';
+      }
+      if (bodySub) {
+        bodySub.textContent = inserted ? 'A:\\S5_DK.BIN' : 'OFFICIAL V2.90';
+        bodySub.className = inserted
+          ? 'font-mono text-[10px] text-emerald-400'
+          : 'font-mono text-[10px] text-zinc-400';
+      }
+    }
+
+    btn?.addEventListener('click', toggle);
+    card?.addEventListener('click', toggle);
+  })();
+</script>

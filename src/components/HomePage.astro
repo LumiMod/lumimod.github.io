@@ -1,0 +1,467 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LumiModLogo from './LumiModLogo.astro';
+import LuminolCameraStage from './LuminolCameraStage.astro';
+import LumixToolShowcase from './LumixToolShowcase.astro';
+import SafetyBento from './SafetyBento.astro';
+import FaqSection from './FaqSection.astro';
+import { localizePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+const copy = isZh
+  ? {
+      title: 'LumiMod — For a better lumix.',
+      h1: '让 LUMIX 更进一步。',
+      sub: 'DC-S5 / S5D (V2.90) 开源插件与离线工具——6K 片门全开、实时 3D LUT、拔卡即回原厂。',
+      ctaPrimary: '开始使用',
+      ctaSecondary: '下载 LumixTool',
+      luminolTitle: 'Luminol',
+      luminolTag: '相机内的模块化插件',
+      luminolLead: '一次安装，此后全部功能运行在 SD 卡里。用纯文本 LIST.TXT 开关所需模块，拔卡重启立刻还原官方状态。',
+      features: [
+        {
+          name: '实时 3D LUT',
+          code: 'lut17 · spktr',
+          desc: 'SD 卡直读 .CUBE / .S5L，支持取景同步监看与机内直出 JPEG。',
+        },
+        {
+          name: '6K 片门全开',
+          code: 'v_patch',
+          desc: '解锁 6K 3:2、5.9K、4K 400M ALL-I，并彻底解除 30 分钟录制上限。',
+        },
+        {
+          name: '硬件示波器与红框',
+          code: 'wfm · cinhud',
+          desc: '零 CPU 负担硬件波形图 / 矢量示波器，搭配录制红框与温控状态栏。',
+        },
+        {
+          name: '闪光灯与无线联机',
+          code: 'flash · lumixlab',
+          desc: '缩短 TTL 时滞、解除 120Hz 锁频，并兼容官方 LUMIX Lab App 传图传 LUT。',
+        },
+      ],
+      pluginsLink: '浏览全部 13 个插件与 LIST.TXT 配置器',
+      toolTitle: 'LumixTool',
+      toolTag: '桌面与安卓图形化助手',
+      toolLead: '无需命令行。既是免刷机体验工具，也是 Luminol 的一键安全刷机与备份向导。',
+      toolPoints: [
+        {
+          title: '一键部署 Luminol',
+          desc: '图形化引导完成一键 SD 扩展、底座安全校验与 512 KiB 出厂校准备份。',
+        },
+        {
+          title: '免刷机安全模式',
+          desc: '所有修改仅写入易失性 RAM，支持实时 LUT、6K 与 28 槽提示音，拔电池即还原。',
+        },
+        {
+          title: '跨平台完全离线',
+          desc: '支持 Windows、macOS（Beta）与 Android OTG，手机插线也能随时操作。',
+        },
+      ],
+      toolCta: '查看 LumixTool 教程',
+      safetyTitle: '可逆，是每一层设计的底线。',
+      safety: [
+        {
+          title: '拔卡即回原厂',
+          desc: 'Luminol 插件全部存于 SD 卡，拔卡重启立刻恢复官方状态，连续异常自动熔断。',
+        },
+        {
+          title: '强制备份出厂校准',
+          desc: '首次部署前自动备份 512 KiB 活体 EEPROM 传感器与 IBIS 校准数据。',
+        },
+        {
+          title: '随时刷回官方 V2.90',
+          desc: '底座装完显示 Ver.2.0，任何时候放入官方固件即可原生一键刷回。',
+        },
+      ],
+      endTitle: '几分钟上手，全程离线。',
+      endSub: '先读快速开始了解准备事项，再下载 LumixTool 按引导完成。',
+      endBtn1: '阅读快速开始',
+      endBtn2: 'GitHub 开源仓库',
+    }
+  : {
+      title: 'LumiMod — For a better lumix.',
+      h1: 'For a better lumix.',
+      sub: 'Open-source firmware plugins and offline tools for Panasonic DC-S5 / S5D (V2.90). 6K Open Gate, real-time 3D LUTs, reversible by design.',
+      ctaPrimary: 'Get Started',
+      ctaSecondary: 'Download LumixTool',
+      luminolTitle: 'Luminol',
+      luminolTag: 'Modular SD-Card Plugin Suite',
+      luminolLead: 'Install once; every plugin runs from your SD card. Enable modules via plain-text LIST.TXT, or pull the card to return to stock.',
+      features: [
+        {
+          name: 'Real-Time 3D LUT',
+          code: 'lut17 · spktr',
+          desc: 'Load .CUBE / .S5L directly from SD for live EVF monitoring and in-camera JPEG baking.',
+        },
+        {
+          name: '6K Open Gate & 400M',
+          code: 'v_patch',
+          desc: 'Unlock 6K 3:2, 5.9K, 4K 400M ALL-I, and remove the 30-minute recording cap.',
+        },
+        {
+          name: 'Hardware Scopes & HUD',
+          code: 'wfm · cinhud',
+          desc: 'Zero-CPU hardware waveform & vectorscope with REC tally border and thermal monitor.',
+        },
+        {
+          name: 'Flash & LUMIX Lab',
+          code: 'flash · lumixlab',
+          desc: 'Lower TTL lag, unlock 120Hz EVF with flash, and connect to the official LUMIX Lab App.',
+        },
+      ],
+      pluginsLink: 'Explore all 13 plugins & LIST.TXT builder',
+      toolTitle: 'LumixTool',
+      toolTag: 'Desktop & Android Companion',
+      toolLead: 'No command line needed. Works both as a zero-flash RAM toolkit and as a one-click guided installer for Luminol.',
+      toolPoints: [
+        {
+          title: 'One-Click Luminol Setup',
+          desc: 'Guided One-Click SD Extension, Safe-Updater firmware checks, and 512 KiB EEPROM backup.',
+        },
+        {
+          title: 'Zero-Flash Safe Mode',
+          desc: 'Volatile RAM-only tweaks for Real-Time LUT, 6K Open Gate, and 28-slot audio. Pull battery to reset.',
+        },
+        {
+          title: '100% Offline, Multi-Platform',
+          desc: 'Runs on Windows, macOS (Beta), and Android via USB OTG — ready in the field.',
+        },
+      ],
+      toolCta: 'Read LumixTool Guide',
+      safetyTitle: 'Reversible by design.',
+      safety: [
+        {
+          title: 'Pull Card for Stock',
+          desc: 'All Luminol plugins live on SD. Remove the card to boot stock; 2 crashes auto-trip safe mode.',
+        },
+        {
+          title: 'Mandatory Calibration Backup',
+          desc: 'Backs up your unique 512 KiB factory sensor and IBIS EEPROM before first unlock.',
+        },
+        {
+          title: 'Official V2.90 Rollback',
+          desc: 'Base reports Ver.2.0 after install, so official Panasonic V2.90 flashes back natively anytime.',
+        },
+      ],
+      endTitle: 'Ready in minutes. 100% offline.',
+      endSub: 'Start with the 1-minute overview, then connect your camera with LumixTool.',
+      endBtn1: 'Read Getting Started',
+      endBtn2: 'Browse GitHub',
+    };
+---
+
+<BaseLayout title={copy.title} locale={locale} fullBleed={true}>
+  <!-- Full-Screen Mechanical Shutter-Curtain Ceremony (100svh, click/scroll to skip anytime) -->
+  <div id="shutter-curtain" class="shutter-curtain px-5 select-none cursor-pointer" aria-hidden="true">
+    <!-- Subtle 4-corner optical viewfinder brackets -->
+    <span class="pointer-events-none absolute top-4 left-4 sm:top-7 sm:left-7 h-4 w-4 sm:h-5 sm:w-5 border-t border-l border-white/25"></span>
+    <span class="pointer-events-none absolute top-4 right-4 sm:top-7 sm:right-7 h-4 w-4 sm:h-5 sm:w-5 border-t border-r border-white/25"></span>
+    <span class="pointer-events-none absolute bottom-4 left-4 sm:bottom-7 sm:left-7 h-4 w-4 sm:h-5 sm:w-5 border-b border-l border-white/25"></span>
+    <span class="pointer-events-none absolute bottom-4 right-4 sm:bottom-7 sm:right-7 h-4 w-4 sm:h-5 sm:w-5 border-b border-r border-white/25"></span>
+
+    <div class="flex flex-col items-center text-center max-w-3xl">
+      <div class="curtain-mark h-14 w-14 border border-white/15 overflow-hidden">
+        <LumiModLogo variant="mark" class="h-full w-full" />
+      </div>
+
+      <div class="curtain-line mt-7 h-px w-24 bg-gradient-to-r from-transparent via-white/55 to-transparent"></div>
+
+      <p class="curtain-text mt-7 text-[clamp(1.75rem,3.8vw,3rem)] font-semibold tracking-[-0.035em] text-white [text-wrap:balance]">
+        {isZh ? '让 LUMIX 更进一步。' : 'For a better lumix.'}
+      </p>
+
+      <p class="curtain-sub mt-4 font-mono text-[11px] uppercase tracking-[0.26em] text-zinc-500">
+        LUMIMOD · FOR A BETTER LUMIX · DC-S5 / V2.90
+      </p>
+    </div>
+
+    <span class="absolute bottom-8 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+      {isZh ? '点击任意处跳过' : 'CLICK TO ENTER'}
+    </span>
+  </div>
+
+  <!-- Ceremonial 100svh Full-Screen Hero -->
+  <section class="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#000000] px-4 sm:px-10 pt-20 pb-6 sm:pt-28 sm:pb-10">
+    <!-- Subtle overhead studio key-light bloom -->
+    <div
+      class="pointer-events-none absolute inset-x-0 top-[20%] mx-auto h-[520px] w-[780px] max-w-full rounded-full"
+      style="background: radial-gradient(ellipse at center, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.015) 42%, transparent 72%);"
+    ></div>
+
+    <!-- Top Editorial Typography -->
+    <div class="relative z-10 mx-auto max-w-4xl text-center">
+      <p class="hero-stagger font-mono text-[11px] uppercase tracking-[0.28em] text-[var(--text-muted)]" style="transition-delay: 0.05s;">
+        LUMIMOD · DC-S5 / S5D · V2.90
+      </p>
+
+      <h1 class="hero-stagger mt-3 sm:mt-4 text-[clamp(2rem,8.5vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-white [text-wrap:balance]" style="transition-delay: 0.14s;">
+        {copy.h1}
+      </h1>
+
+      <p class="hero-stagger mx-auto mt-3 sm:mt-4 max-w-2xl text-[14px] sm:text-[17px] leading-[1.65] sm:leading-[1.7] text-[#a2a2ac] [text-wrap:balance]" style="transition-delay: 0.24s;">
+        {copy.sub}
+      </p>
+
+      <div class="hero-stagger mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5" style="transition-delay: 0.34s;">
+        <a
+          href={localizePath('/docs/getting-started', locale)}
+          class="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full bg-white px-5 sm:px-7 text-[13.5px] sm:text-[14px] font-medium text-black transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+        >
+          <span>{copy.ctaPrimary}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="https://github.com/LumiMod/LumixTool/releases"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full border border-white/20 px-5 sm:px-7 text-[13.5px] sm:text-[14px] font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.05]"
+        >
+          <span>{copy.ctaSecondary}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Monumental Center DC-S5 Hardware Stage -->
+    <div
+      id="hero-camera-stage"
+      class="hero-camera-reveal camera-studio-glow camera-stage relative z-10 mx-auto my-auto flex w-full max-w-[1040px] items-center justify-center py-3 cursor-grab active:cursor-grabbing"
+      style="transition-delay: 0.18s;"
+    >
+      <!-- Left Optical Callouts (Reveal smoothly on hover or scroll) -->
+      <div class="pointer-events-none hidden lg:flex flex-col gap-14 items-end text-right w-56 pr-5">
+        <div class="hero-callout" data-hero-callout>
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-500">v_patch.s5p</div>
+          <div class="mt-0.5 text-[14px] font-medium text-white">
+            {isZh ? '6K 3:2 片门全开' : '6K 3:2 Open Gate'}
+          </div>
+          <div class="mt-2 ml-auto h-px w-16 bg-gradient-to-l from-white/45 to-transparent"></div>
+        </div>
+        <div class="hero-callout" data-hero-callout>
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-500">lut17 · spktr</div>
+          <div class="mt-0.5 text-[14px] font-medium text-white">
+            {isZh ? '机内实时 3D LUT' : 'Real-Time 3D LUT'}
+          </div>
+          <div class="mt-2 ml-auto h-px w-16 bg-gradient-to-l from-white/45 to-transparent"></div>
+        </div>
+      </div>
+
+      <!-- Center Camera Scroll Rig -->
+      <div id="hero-camera-scroll-rig" class="camera-scroll-rig flex-shrink-0">
+        <img
+          id="hero-camera-img"
+          src="/images/dc-s5-front.webp"
+          alt="Panasonic LUMIX DC-S5"
+          width="680"
+          height="510"
+          class="camera-tilt w-[82vw] max-w-[300px] sm:w-full sm:max-w-[440px] lg:max-w-[480px] h-auto object-contain drop-shadow-[0_36px_64px_rgba(0,0,0,0.9)] select-none pointer-events-none"
+          loading="eager"
+        />
+      </div>
+
+      <!-- Right Optical Callouts (Reveal smoothly on hover or scroll) -->
+      <div class="pointer-events-none hidden lg:flex flex-col gap-14 items-start text-left w-56 pl-5">
+        <div class="hero-callout" data-hero-callout>
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-500">A:\S5_DK.BIN</div>
+          <div class="mt-0.5 text-[14px] font-medium text-white">
+            {isZh ? '拔卡即回原厂' : 'Pull Card for Stock'}
+          </div>
+          <div class="mt-2 h-px w-16 bg-gradient-to-r from-white/45 to-transparent"></div>
+        </div>
+        <div class="hero-callout" data-hero-callout>
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-500">Safe-Updater v2.1</div>
+          <div class="mt-0.5 text-[14px] font-medium text-white">
+            {isZh ? '512 KiB 校准备份' : '512 KiB EEPROM Safe'}
+          </div>
+          <div class="mt-2 h-px w-16 bg-gradient-to-r from-white/45 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ceremonial Bottom Scroll Indicator -->
+    <div
+      id="hero-scroll-cue"
+      class="hero-stagger relative z-10 mx-auto flex flex-col items-center gap-2 transition-opacity duration-300"
+      style="transition-delay: 0.5s;"
+    >
+      <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
+        {isZh ? '向下滚动探索' : 'SCROLL TO EXPLORE'}
+      </span>
+      <span class="relative h-7 w-px overflow-hidden bg-white/10">
+        <span class="scroll-line-anim absolute inset-0 bg-white/75"></span>
+      </span>
+    </div>
+  </section>
+
+  <!-- Section 1: Luminol Interactive Real DC-S5 Simulator (LUT / HDR / 6K Open Gate / Scopes) -->
+  <LuminolCameraStage locale={locale} />
+
+  <!-- Section 2: LumixTool Monochrome Hardware Link Console -->
+  <LumixToolShowcase locale={locale} />
+
+  <!-- Section 3: Vercel-Style Spotlight Bento Safety Architecture -->
+  <SafetyBento locale={locale} />
+
+  <!-- Section 4: Leapall-Style Clean FAQ Accordion -->
+  <FaqSection locale={locale} />
+
+  <!-- Closing CTA -->
+  <section class="border-t border-[var(--border-subtle)]">
+    <div class="mx-auto max-w-[1160px] px-4 sm:px-10 py-16 sm:py-24 text-center">
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+        {copy.endTitle}
+      </h2>
+      <p class="mx-auto mt-3 max-w-lg text-[15px] text-[var(--text-secondary)]">
+        {copy.endSub}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href={localizePath('/docs/getting-started', locale)}
+          class="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--text-primary)] px-7 text-[14px] font-medium text-[var(--bg-base)] transition-opacity hover:opacity-88"
+        >
+          <span>{copy.endBtn1}</span>
+          <span>→</span>
+        </a>
+        <a
+          href="https://github.com/LumiMod"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] px-7 text-[14px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+        >
+          <span>{copy.endBtn2}</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ isZh }}>
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 0. Mechanical Shutter-Curtain Opening Ceremony
+      const curtain = document.getElementById('shutter-curtain');
+      let curtainDone = false;
+      function liftCurtain() {
+        if (curtainDone) return;
+        curtainDone = true;
+        curtain?.classList.add('is-lifted');
+        document.body.classList.add('ceremony-done');
+        setTimeout(() => curtain?.remove(), 950);
+      }
+      if (!curtain || reduced) {
+        curtain?.remove();
+        document.body.classList.add('ceremony-done');
+      } else {
+        const timer = setTimeout(liftCurtain, 1450);
+        const skip = () => {
+          clearTimeout(timer);
+          liftCurtain();
+        };
+        curtain.addEventListener('click', skip, { once: true });
+        curtain.addEventListener('touchstart', skip, { once: true, passive: true });
+        window.addEventListener('wheel', skip, { once: true, passive: true });
+        window.addEventListener('keydown', skip, { once: true });
+      }
+
+      // 1. Tactile 3D tilt + studio light tracking for camera stages (desktop hover devices only)
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      function bindCameraTilt(stageId, targetId, maxDeg) {
+        const stage = document.getElementById(stageId);
+        const target = document.getElementById(targetId);
+        if (!stage || !target || reduced || !canHover) return;
+
+        stage.addEventListener('pointermove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width;
+          const ny = (e.clientY - rect.top) / rect.height;
+          const rx = (0.5 - ny) * maxDeg * 2;
+          const ry = (nx - 0.5) * maxDeg * 2;
+          target.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.015)`;
+          stage.style.setProperty('--glow-x', `${(nx * 100).toFixed(1)}%`);
+          stage.style.setProperty('--glow-y', `${(ny * 100).toFixed(1)}%`);
+        });
+
+        const reset = () => {
+          target.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+          stage.style.setProperty('--glow-x', '50%');
+          stage.style.setProperty('--glow-y', '54%');
+        };
+        stage.addEventListener('pointerleave', reset);
+        stage.addEventListener('pointercancel', reset);
+      }
+
+      bindCameraTilt('hero-camera-stage', 'hero-camera-img', 7);
+      bindCameraTilt('rear-camera-stage', 'rear-camera-wrap', 4.5);
+
+      // 1b. Apple-style smooth scroll-driven zoom & optical callouts for Hero DC-S5
+      const scrollRig = document.getElementById('hero-camera-scroll-rig');
+      const heroCallouts = Array.from(document.querySelectorAll('[data-hero-callout]'));
+      if (scrollRig && !reduced) {
+        let currentP = 0;
+        let targetP = 0;
+        let rafId = 0;
+
+        const scrollCue = document.getElementById('hero-scroll-cue');
+        const updateScrollTarget = () => {
+          targetP = Math.max(0, Math.min(1, window.scrollY / 420));
+          heroCallouts.forEach((el) => el.classList.toggle('is-engaged', window.scrollY > 28));
+          if (scrollCue) scrollCue.style.opacity = window.scrollY > 40 ? '0' : '1';
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        };
+
+        const tick = () => {
+          currentP += (targetP - currentP) * 0.14;
+          const scale = 1 + currentP * 0.085;
+          const ty = -currentP * 14;
+          scrollRig.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+          if (Math.abs(targetP - currentP) > 0.001) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = 0;
+          }
+        };
+
+        // Also engage callouts smoothly when hovering the Hero camera
+        const heroStage = document.getElementById('hero-camera-stage');
+        heroStage?.addEventListener('pointerenter', () => {
+          heroCallouts.forEach((el) => el.classList.add('is-engaged'));
+        });
+        heroStage?.addEventListener('pointerleave', () => {
+          if (window.scrollY <= 36) {
+            heroCallouts.forEach((el) => el.classList.remove('is-engaged'));
+          }
+        });
+
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+      } else {
+        heroCallouts.forEach((el) => el.classList.add('is-engaged'));
+      }
+
+      // 2. Subtle editorial scroll reveals
+      const reveals = document.querySelectorAll('.reveal');
+      if (!reduced && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</BaseLayout>

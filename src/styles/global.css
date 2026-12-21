@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #050506;
+  --bg-elevated: #0d0d10;
+  --bg-surface: #151519;
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --text-primary: #f5f5f7;
+  --text-secondary: #a8a8b2;
+  --text-muted: #82828e;
+  --accent-rec: #e12d2d;
+  --accent-amber: #d99b26;
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-base: #fafaf8;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f0f0ec;
+  --border-subtle: rgba(10, 10, 12, 0.085);
+  --border-strong: rgba(10, 10, 12, 0.18);
+  --text-primary: #0a0a0c;
+  --text-secondary: #4e4e58;
+  --text-muted: #767682;
+  --accent-rec: #c81e1e;
+  --accent-amber: #b47b12;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  }
+
+  ::selection {
+    background-color: var(--text-primary);
+    color: var(--bg-base);
+  }
+}
+
+.camera-studio-glow {
+  background: radial-gradient(
+    ellipse 58% 48% at var(--glow-x, 50%) var(--glow-y, 54%),
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(255, 255, 255, 0.025) 45%,
+    transparent 74%
+  );
+  transition: background 0.15s ease-out;
+}
+
+html.light .camera-studio-glow {
+  background: radial-gradient(
+    ellipse 58% 48% at var(--glow-x, 50%) var(--glow-y, 54%),
+    rgba(0, 0, 0, 0.055) 0%,
+    transparent 72%
+  );
+}
+
+/* Floating frosted-pill navbar */
+.floating-nav {
+  background: rgba(12, 12, 15, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.floating-nav.is-scrolled {
+  background: rgba(10, 10, 13, 0.86);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+html.light .floating-nav {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(10, 10, 12, 0.09);
+}
+html.light .floating-nav.is-scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(10, 10, 12, 0.15);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+}
+
+/* Tactile 3D camera stage */
+.camera-stage {
+  perspective: 1100px;
+}
+.camera-scroll-rig {
+  will-change: transform;
+}
+.camera-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Mechanical Shutter-Curtain Opening Ceremony (LumiMod Signature) */
+.shutter-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+  will-change: transform;
+}
+.shutter-curtain.is-lifted {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+@keyframes curtainLineExpand {
+  0% { transform: scaleX(0); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes curtainTextReveal {
+  0% { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes curtainMarkReveal {
+  0% { opacity: 0; transform: scale(0.88); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.curtain-mark {
+  animation: curtainMarkReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+.curtain-line {
+  animation: curtainLineExpand 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.curtain-text {
+  animation: curtainTextReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+.curtain-sub {
+  animation: curtainTextReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
+}
+
+/* Ceremonial Full-Screen Opening Animations (triggered once curtain lifts) */
+.hero-stagger {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-camera-reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.93);
+  filter: brightness(0.55);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), filter 1.25s ease;
+}
+body.ceremony-done .hero-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+body.ceremony-done .hero-camera-reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: brightness(1);
+}
+
+@keyframes scrollHairline {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+  40% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  60% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+.scroll-line-anim {
+  animation: scrollHairline 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Hero optical callout pins (Apple scroll-linked reveal) */
+.hero-callout {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-callout.is-engaged {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle editorial scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Vercel-style monochrome pointer-tracking spotlight card */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.065),
+    transparent 62%
+  );
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+html.light .spotlight-card::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 0.045),
+    transparent 62%
+  );
+}
+
+@keyframes busPulse {
+  0% { transform: translateX(-100%); opacity: 0; }
+  30% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateX(320%); opacity: 0; }
+}
+.bus-signal-dot {
+  animation: busPulse 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Active mode selector card */
+.tool-mode-btn {
+  border-color: transparent;
+  background-color: transparent;
+}
+.tool-mode-btn:hover {
+  border-color: var(--border-subtle);
+  background-color: rgba(255, 255, 255, 0.025);
+}
+.tool-mode-btn.is-active {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface);
+}
+html.light .tool-mode-btn:hover {
+  background-color: rgba(0, 0, 0, 0.025);
+}
+
+/* Physical button pulse ring on DC-S5 rear */
+@keyframes keyPulse {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  70% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+.key-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid #e12d2d;
+  animation: keyPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-tilt,
+  .reveal {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .key-ring::after {
+    animation: none !important;
+  }
+}

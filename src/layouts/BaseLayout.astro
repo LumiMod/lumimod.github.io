@@ -1,0 +1,294 @@
+---
+import '../styles/global.css';
+import { ui, localizePath, type Locale } from '../i18n/ui';
+import LumiModLogo from '../components/LumiModLogo.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  locale: Locale;
+  currentPath?: string;
+  fullBleed?: boolean;
+}
+
+const {
+  title,
+  description,
+  locale,
+  currentPath = Astro.url.pathname,
+  fullBleed = false,
+} = Astro.props;
+
+const t = ui[locale];
+const metaDesc = description ?? t.description;
+const otherLocale: Locale = locale === 'zh' ? 'en' : 'zh';
+const switchUrl = localizePath(currentPath, otherLocale);
+
+const navItems = [
+  { label: t.nav.home, href: localizePath('/', locale), key: 'home' },
+  { label: t.nav.plugins, href: localizePath('/plugins', locale), key: 'plugins' },
+  { label: t.nav.docs, href: localizePath('/docs/getting-started', locale), key: 'docs' },
+];
+
+const isActive = (href: string, key: string) => {
+  const norm = currentPath.replace(/\/$/, '') || '/';
+  const target = href.replace(/\/$/, '') || '/';
+  if (key === 'docs') return norm.includes('/docs');
+  return norm === target;
+};
+---
+
+<!doctype html>
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={metaDesc} />
+    <link rel="icon" type="image/png" href="/lumimod-avatar.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('lumimod-theme');
+        if (stored === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-[var(--text-primary)] selection:text-[var(--bg-base)]">
+    <!-- Top-edge Monochrome Scroll Progress Hairline -->
+    <div
+      id="scroll-progress-bar"
+      class="fixed top-0 left-0 z-[60] h-[1.5px] w-full origin-left scale-x-0 bg-[var(--text-primary)]/75 pointer-events-none"
+    ></div>
+
+    <!-- Floating Frosted-Pill Header (Leapall × Apple) -->
+    <header class="fixed inset-x-0 top-2.5 sm:top-3.5 z-50 px-3 sm:px-6 pointer-events-none">
+      <div
+        id="floating-nav"
+        class="floating-nav pointer-events-auto mx-auto flex h-11 sm:h-12 max-w-[920px] items-center justify-between rounded-full px-2.5 sm:px-4"
+      >
+        <a href={localizePath('/', locale)} class="pl-1 focus:outline-none">
+          <LumiModLogo variant="badge" />
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const active = isActive(item.href, item.key);
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors',
+                  active
+                    ? 'bg-[var(--text-primary)]/12 text-[var(--text-primary)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--text-primary)]/6',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex items-center gap-1.5">
+          <a
+            href={switchUrl}
+            title={t.langSwitchTitle}
+            class="inline-flex h-8 items-center justify-center rounded-full px-2.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)] transition-colors hover:bg-[var(--text-primary)]/8 hover:text-[var(--text-primary)]"
+          >
+            {t.langSwitch}
+          </a>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label={t.theme.toLight}
+            class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--text-primary)]/8 hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <svg id="icon-sun" class="h-3.5 w-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="icon-moon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <a
+            href="https://github.com/LumiMod"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LumiMod on GitHub"
+            class="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+            GitHub
+          </a>
+
+          <!-- Mobile menu button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle menu"
+            class="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 7h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile drawer -->
+      <div id="mobile-menu" class="hidden pointer-events-auto md:hidden mx-auto mt-2 max-w-[920px] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 backdrop-blur-xl px-4 py-3 shadow-2xl">
+        <div class="flex flex-col gap-1">
+          {navItems.map((item) => {
+            const active = isActive(item.href, item.key);
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'rounded-xl px-3 py-2.5 text-[14px] font-medium transition-colors',
+                  active
+                    ? 'bg-[var(--text-primary)]/10 text-[var(--text-primary)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <a
+            href="https://github.com/LumiMod"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-1 border-t border-[var(--border-subtle)] px-3 pt-3 pb-1.5 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          >
+            github.com/LumiMod ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class={fullBleed ? '' : 'pt-16'}>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)]">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-2 gap-8 sm:gap-10 md:grid-cols-12">
+          <div class="col-span-2 md:col-span-5 space-y-4">
+            <LumiModLogo variant="badge" />
+            <p class="font-mono text-xs tracking-wider uppercase text-[var(--text-muted)]">
+              {t.tagline}
+            </p>
+            <p class="max-w-md text-[13px] leading-relaxed text-[var(--text-muted)]">
+              {t.footer.disclaimer}
+            </p>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 space-y-3">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              {t.footer.products}
+            </h3>
+            <ul class="space-y-2 text-[13.5px] text-[var(--text-secondary)]">
+              <li><a href="https://github.com/LumiMod/Luminol" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">Luminol</a></li>
+              <li><a href="https://github.com/LumiMod/LumixTool" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">LumixTool</a></li>
+              <li><a href="https://github.com/LumiMod/s5-emulator" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">s5-emulator</a></li>
+              <li><a href="https://github.com/LumiMod/s5-autofocus-research" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">AF Research</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-1 md:col-span-3 space-y-3">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              {t.footer.resources}
+            </h3>
+            <ul class="space-y-2 text-[13.5px] text-[var(--text-secondary)]">
+              <li><a href={localizePath('/docs/getting-started', locale)} class="hover:text-[var(--text-primary)] transition-colors">{locale === 'zh' ? '快速开始与方案选择' : 'Getting Started'}</a></li>
+              <li><a href={localizePath('/docs/install-and-rescue', locale)} class="hover:text-[var(--text-primary)] transition-colors">{locale === 'zh' ? '首次安装与应急救砖' : 'Install & Rescue Guide'}</a></li>
+              <li><a href={localizePath('/docs/plugins-manual', locale)} class="hover:text-[var(--text-primary)] transition-colors">{locale === 'zh' ? '内置插件与 LIST.TXT' : 'Plugins & LIST.TXT'}</a></li>
+              <li><a href={localizePath('/docs/lumixtool-guide', locale)} class="hover:text-[var(--text-primary)] transition-colors">{locale === 'zh' ? 'LumixTool 免刷机指南' : 'LumixTool RAM Guide'}</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1 md:col-span-2 space-y-3">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              {t.footer.community}
+            </h3>
+            <ul class="space-y-2 text-[13.5px] text-[var(--text-secondary)]">
+              <li><a href="https://github.com/LumiMod" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">GitHub Org</a></li>
+              <li><a href="https://github.com/LumiMod/Luminol/releases" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">Luminol Releases</a></li>
+              <li><a href="https://github.com/LumiMod/LumixTool/releases" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">LumixTool Releases</a></li>
+              <li><a href="https://github.com/LumiMod/Luminol/issues" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">Issues</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 font-mono text-[11.5px] text-[var(--text-muted)]">
+          <span>© {new Date().getFullYear()} LumiMod Collective · {t.footer.license}</span>
+          <span>MC801 · DC-S5 / DC-S5D · V2.90</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        const btn = document.getElementById('theme-toggle');
+        const sun = document.getElementById('icon-sun');
+        const moon = document.getElementById('icon-moon');
+
+        function syncIcons() {
+          const isLight = root.classList.contains('light');
+          if (sun && moon) {
+            sun.classList.toggle('hidden', !isLight);
+            moon.classList.toggle('hidden', isLight);
+          }
+        }
+        syncIcons();
+
+        btn?.addEventListener('click', () => {
+          const nextLight = !root.classList.contains('light');
+          root.classList.toggle('light', nextLight);
+          localStorage.setItem('lumimod-theme', nextLight ? 'light' : 'dark');
+          syncIcons();
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          mobileMenu?.classList.toggle('hidden');
+        });
+        document.addEventListener('click', (e) => {
+          if (mobileMenu && !mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target)) {
+            mobileMenu.classList.add('hidden');
+          }
+        });
+
+        const nav = document.getElementById('floating-nav');
+        const progressBar = document.getElementById('scroll-progress-bar');
+        const onScroll = () => {
+          nav?.classList.toggle('is-scrolled', window.scrollY > 24);
+          if (progressBar) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+          }
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

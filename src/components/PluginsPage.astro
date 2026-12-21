@@ -1,0 +1,268 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../i18n/ui';
+import { plugins, presets } from '../data/plugins';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+const categories = isZh
+  ? [
+      { id: 'all', label: '全部插件' },
+      { id: 'color', label: '色彩与胶片' },
+      { id: 'video', label: '视频规格' },
+      { id: 'monitor', label: '监看与示波器' },
+      { id: 'workflow', label: '操控与提示音' },
+      { id: 'wireless', label: '无线与联机' },
+    ]
+  : [
+      { id: 'all', label: 'All Plugins' },
+      { id: 'color', label: 'Color & Film' },
+      { id: 'video', label: 'Video' },
+      { id: 'monitor', label: 'Monitoring' },
+      { id: 'workflow', label: 'Workflow' },
+      { id: 'wireless', label: 'Wireless' },
+    ];
+---
+
+<BaseLayout
+  title={isZh ? '插件图鉴与 LIST.TXT 生成器 — LumiMod' : 'Plugins & LIST.TXT Builder — LumiMod'}
+  locale={locale}
+>
+  <section class="border-b border-[var(--border-subtle)]">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 pt-14 pb-12">
+      <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+        LUMINOL · A:\MODS\*.S5P
+      </div>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+        {isZh ? '内置插件图鉴与 LIST.TXT 配置器' : 'Built-in Plugins & LIST.TXT Builder'}
+      </h1>
+      <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)]">
+        {isZh
+          ? '勾选你需要的功能或一键套用场景预设，右侧会实时生成可直接放入 SD 卡 A:\\MODS\\LIST.TXT 的白名单配置。'
+          : 'Select individual .s5p modules or pick a preset below to generate a ready-to-paste A:\\MODS\\LIST.TXT whitelist for your SD card.'}
+      </p>
+
+      <!-- Category filter pills -->
+      <div class="mt-6 sm:mt-8 flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto pb-1 -mx-1 px-1" id="cat-filters">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-cat={cat.id}
+            class:list={[
+              'cat-btn shrink-0 border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)]'
+                : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
+            ]}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1320px] px-5 sm:px-8 py-12">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      <!-- Plugin Cards -->
+      <div class="lg:col-span-8 grid grid-cols-1 gap-4 sm:grid-cols-2" id="plugin-grid">
+        {plugins.map((plugin) => (
+          <div
+            data-plugin-card
+            data-category={plugin.category}
+            data-file={plugin.file}
+            data-base={plugin.base}
+            class="plugin-card flex flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--border-strong)]"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    data-plugin-check={plugin.file}
+                    class="h-4 w-4 accent-[var(--text-primary)] cursor-pointer"
+                  />
+                  <code class="font-mono text-[13px] font-semibold text-[var(--text-primary)]">
+                    {plugin.file}
+                  </code>
+                </label>
+                <span
+                  class:list={[
+                    'font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border',
+                    plugin.base === 'NET'
+                      ? 'border-[var(--accent-amber)]/50 text-[var(--accent-amber)]'
+                      : 'border-[var(--border-subtle)] text-[var(--text-muted)]',
+                  ]}
+                >
+                  {plugin.badge ?? plugin.base}
+                </span>
+              </div>
+
+              <h2 class="mt-3.5 text-[16px] font-semibold text-[var(--text-primary)]">
+                {plugin.name[locale]}
+              </h2>
+              <p class="mt-2 text-[13px] leading-[1.68] text-[var(--text-secondary)]">
+                {plugin.summary[locale]}
+              </p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--border-subtle)] pt-3.5 font-mono text-[10.5px] text-[var(--text-muted)]">
+              {plugin.specs[locale].map((s) => (
+                <span>· {s}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Sticky LIST.TXT Builder -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+            A:\MODS\LIST.TXT
+          </span>
+          <span id="base-req-badge" class="font-mono text-[10.5px] border border-[var(--border-subtle)] px-2 py-0.5 text-[var(--text-secondary)]">
+            DEVKIT_BASE
+          </span>
+        </div>
+
+        <!-- Presets -->
+        <div class="mt-4 space-y-2">
+          <div class="font-mono text-[10.5px] uppercase tracking-wider text-[var(--text-muted)]">
+            {isZh ? '快速套用场景预设' : 'Quick Presets'}
+          </div>
+          <div class="grid grid-cols-1 gap-1.5">
+            {Object.values(presets).map((preset) => (
+              <button
+                type="button"
+                data-preset={preset.files.join(',')}
+                class="preset-btn text-left border border-[var(--border-subtle)] px-3 py-2 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
+              >
+                <div class="text-xs font-medium text-[var(--text-primary)]">{preset.name[locale]}</div>
+                <div class="text-[11px] text-[var(--text-muted)] mt-0.5">{preset.desc[locale]}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Generated Output -->
+        <div class="mt-5">
+          <pre
+            id="list-output"
+            class="min-h-[170px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-4 font-mono text-xs leading-6 text-[var(--text-primary)] overflow-x-auto"
+          ></pre>
+        </div>
+
+        <div id="net-warning" class="hidden mt-3 border-l-2 border-[var(--accent-amber)] bg-[var(--bg-base)] px-3 py-2 text-[12px] text-[var(--text-secondary)]">
+          {isZh
+            ? '当前包含无线插件（lumixlab / netssh），需要刷入 DEVKIT_NET 底座固件。'
+            : 'Includes wireless modules (lumixlab / netssh), which require DEVKIT_NET base firmware.'}
+        </div>
+
+        <div class="mt-4 flex items-center gap-2">
+          <button
+            id="copy-list-btn"
+            type="button"
+            class="flex-1 h-10 bg-[var(--text-primary)] text-[var(--bg-base)] text-xs font-medium transition-opacity hover:opacity-90 cursor-pointer"
+          >
+            {isZh ? '复制 LIST.TXT 内容' : 'Copy LIST.TXT'}
+          </button>
+          <a
+            href={localizePath('/docs/plugins-manual', locale)}
+            class="inline-flex h-10 items-center border border-[var(--border-strong)] px-3.5 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
+          >
+            {isZh ? '完整手册' : 'Manual'}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ copiedText: isZh ? '已复制 ✓' : 'Copied ✓', copyText: isZh ? '复制 LIST.TXT 内容' : 'Copy LIST.TXT' }}>
+    (function () {
+      const checks = Array.from(document.querySelectorAll('[data-plugin-check]'));
+      const cards = Array.from(document.querySelectorAll('[data-plugin-card]'));
+      const catBtns = Array.from(document.querySelectorAll('.cat-btn'));
+      const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+      const output = document.getElementById('list-output');
+      const netBadge = document.getElementById('base-req-badge');
+      const netWarn = document.getElementById('net-warning');
+      const copyBtn = document.getElementById('copy-list-btn');
+
+      const defaultFiles = ['lut17.s5p', 'v_patch.s5p', 'sfx.s5p', 'shutoff.s5p', 'sd_fix.s5p'];
+
+      function setSelection(files) {
+        const set = new Set(files);
+        checks.forEach((cb) => {
+          cb.checked = set.has(cb.getAttribute('data-plugin-check'));
+        });
+        renderList();
+      }
+
+      function renderList() {
+        const selected = checks
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.getAttribute('data-plugin-check'));
+
+        const needsNet = selected.some((f) => f === 'lumixlab.s5p' || f === 'netssh.s5p');
+        if (netBadge) {
+          netBadge.textContent = needsNet ? 'DEVKIT_NET' : 'DEVKIT_BASE';
+        }
+        if (netWarn) {
+          netWarn.classList.toggle('hidden', !needsNet);
+        }
+
+        const header = '# LumiMod Luminol — A:\\MODS\\LIST.TXT\n';
+        if (output) {
+          output.textContent =
+            selected.length > 0 ? header + selected.join('\n') : header + '# (No plugins selected)';
+        }
+      }
+
+      checks.forEach((cb) => cb.addEventListener('change', renderList));
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const files = (btn.getAttribute('data-preset') || '').split(',').filter(Boolean);
+          setSelection(files);
+        });
+      });
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-cat');
+          catBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('border-[var(--text-primary)]', active);
+            b.classList.toggle('bg-[var(--text-primary)]', active);
+            b.classList.toggle('text-[var(--bg-base)]', active);
+            b.classList.toggle('border-[var(--border-subtle)]', !active);
+            b.classList.toggle('text-[var(--text-secondary)]', !active);
+          });
+          cards.forEach((card) => {
+            const c = card.getAttribute('data-category');
+            card.style.display = cat === 'all' || c === cat ? '' : 'none';
+          });
+        });
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        if (!output) return;
+        try {
+          await navigator.clipboard.writeText(output.textContent || '');
+          copyBtn.textContent = copiedText;
+          setTimeout(() => {
+            copyBtn.textContent = copyText;
+          }, 1600);
+        } catch {}
+      });
+
+      setSelection(defaultFiles);
+    })();
+  </script>
+</BaseLayout>
