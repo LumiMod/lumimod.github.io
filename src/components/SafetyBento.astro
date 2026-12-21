@@ -14,36 +14,22 @@ const isZh = locale === 'zh';
     <div class="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12">
       <!-- Left: Concise 3-Line Safety Promises -->
       <div class="lg:col-span-5 space-y-5 sm:space-y-6">
-        <div class="space-y-2.5 sm:space-y-3">
-          <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-            {isZh ? '安全承诺' : 'PEACE OF MIND'}
-          </p>
-          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
-            {isZh ? '随时可退回原厂，放心拍你的片。' : 'Always reversible. Shoot without worry.'}
-          </h2>
-        </div>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+          {isZh ? '随时可退回原厂，放心拍你的片。' : 'Always reversible. Shoot without worry.'}
+        </h2>
 
-        <ul class="space-y-4 border-t border-[var(--border-subtle)] pt-6 text-[14.5px]">
-          <li class="flex items-start gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
-            <span class="text-[var(--text-secondary)]">
-              <strong class="font-medium text-[var(--text-primary)]">{isZh ? '拔卡即回原厂' : 'Pull SD for stock'}</strong>
-              {isZh ? ' — 插件全在卡里，拔卡重启不留痕迹。' : ' — plugins live on SD; eject and reboot for stock.'}
-            </span>
+        <ul class="space-y-3.5 border-t border-[var(--border-subtle)] pt-5 text-[14.5px] text-[var(--text-secondary)]">
+          <li class="flex items-center gap-3">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span>{isZh ? '拔掉 SD 卡重启，立刻恢复原厂状态' : 'Eject SD card and reboot for stock'}</span>
           </li>
-          <li class="flex items-start gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
-            <span class="text-[var(--text-secondary)]">
-              <strong class="font-medium text-[var(--text-primary)]">{isZh ? '官方固件一键刷回' : 'Official V2.90 restore'}</strong>
-              {isZh ? ' — 送修或出二手时，放入官方固件直接还原。' : ' — flash official Panasonic V2.90 back anytime.'}
-            </span>
+          <li class="flex items-center gap-3">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span>{isZh ? '随时可刷回官方 V2.90 固件' : 'Flash official Panasonic V2.90 back anytime'}</span>
           </li>
-          <li class="flex items-start gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
-            <span class="text-[var(--text-secondary)]">
-              <strong class="font-medium text-[var(--text-primary)]">{isZh ? '出厂校准零触碰' : 'Calibration untouched'}</strong>
-              {isZh ? ' — 安装前强制备份，不影响画质与防抖。' : ' — mandatory backup; sensor & IBIS calibration stay intact.'}
-            </span>
+          <li class="flex items-center gap-3">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+            <span>{isZh ? '安装前强制备份，零触碰出厂校准' : 'Mandatory backup; factory calibration untouched'}</span>
           </li>
         </ul>
       </div>

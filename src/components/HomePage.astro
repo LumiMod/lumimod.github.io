@@ -18,7 +18,7 @@ const copy = isZh
   ? {
       title: 'LumiMod — For a better lumix.',
       h1: '让 LUMIX 更进一步。',
-      sub: 'DC-S5 / S5D (V2.90) 开源插件与离线工具——6K 片门全开、实时 3D LUT、拔卡即回原厂。',
+      sub: 'DC-S5 / S5D 开源插件与离线工具。',
       ctaPrimary: '开始使用',
       ctaSecondary: '下载 LumixTool',
       luminolTitle: 'Luminol',
@@ -88,7 +88,7 @@ const copy = isZh
   : {
       title: 'LumiMod — For a better lumix.',
       h1: 'For a better lumix.',
-      sub: 'Open-source firmware plugins and offline tools for Panasonic DC-S5 / S5D (V2.90). 6K Open Gate, real-time 3D LUTs, reversible by design.',
+      sub: 'Open-source plugins & offline tools for DC-S5 / S5D.',
       ctaPrimary: 'Get Started',
       ctaSecondary: 'Download LumixTool',
       luminolTitle: 'Luminol',
@@ -176,15 +176,7 @@ const copy = isZh
       <p class="curtain-text mt-7 text-[clamp(1.75rem,3.8vw,3rem)] font-semibold tracking-[-0.035em] text-white [text-wrap:balance]">
         {isZh ? '让 LUMIX 更进一步。' : 'For a better lumix.'}
       </p>
-
-      <p class="curtain-sub mt-4 font-mono text-[11px] uppercase tracking-[0.26em] text-zinc-500">
-        LUMIMOD · FOR A BETTER LUMIX · DC-S5 / V2.90
-      </p>
     </div>
-
-    <span class="absolute bottom-8 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600">
-      {isZh ? '点击任意处跳过' : 'CLICK TO ENTER'}
-    </span>
   </div>
 
   <!-- Ceremonial 100svh Full-Screen Hero -->
@@ -197,15 +189,11 @@ const copy = isZh
 
     <!-- Top Editorial Typography -->
     <div class="relative z-10 mx-auto max-w-4xl text-center">
-      <p class="hero-stagger font-mono text-[11px] uppercase tracking-[0.28em] text-[var(--text-muted)]" style="transition-delay: 0.05s;">
-        LUMIMOD · DC-S5 / S5D · V2.90
-      </p>
-
-      <h1 class="hero-stagger mt-3 sm:mt-4 text-[clamp(2rem,8.5vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-white [text-wrap:balance]" style="transition-delay: 0.14s;">
+      <h1 class="hero-stagger text-[clamp(2.1rem,8.5vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-white [text-wrap:balance]" style="transition-delay: 0.1s;">
         {copy.h1}
       </h1>
 
-      <p class="hero-stagger mx-auto mt-3 sm:mt-4 max-w-2xl text-[14px] sm:text-[17px] leading-[1.65] sm:leading-[1.7] text-[#a2a2ac] [text-wrap:balance]" style="transition-delay: 0.24s;">
+      <p class="hero-stagger mx-auto mt-3 sm:mt-4 max-w-xl text-[14.5px] sm:text-[17px] leading-[1.6] text-[#9b9ba6] [text-wrap:balance]" style="transition-delay: 0.2s;">
         {copy.sub}
       </p>
 
@@ -289,14 +277,11 @@ const copy = isZh
     <!-- Ceremonial Bottom Scroll Indicator -->
     <div
       id="hero-scroll-cue"
-      class="hero-stagger relative z-10 mx-auto flex flex-col items-center gap-2 transition-opacity duration-300"
-      style="transition-delay: 0.5s;"
+      class="hero-stagger relative z-10 mx-auto flex flex-col items-center transition-opacity duration-300"
+      style="transition-delay: 0.45s;"
     >
-      <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
-        {isZh ? '向下滚动探索' : 'SCROLL TO EXPLORE'}
-      </span>
-      <span class="relative h-7 w-px overflow-hidden bg-white/10">
-        <span class="scroll-line-anim absolute inset-0 bg-white/75"></span>
+      <span class="relative h-8 w-px overflow-hidden bg-white/15">
+        <span class="scroll-line-anim absolute inset-0 bg-white/80"></span>
       </span>
     </div>
   </section>
@@ -319,10 +304,7 @@ const copy = isZh
       <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
         {copy.endTitle}
       </h2>
-      <p class="mx-auto mt-3 max-w-lg text-[15px] text-[var(--text-secondary)]">
-        {copy.endSub}
-      </p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
         <a
           href={localizePath('/docs/getting-started', locale)}
           class="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--text-primary)] px-7 text-[14px] font-medium text-[var(--bg-base)] transition-opacity hover:opacity-88"

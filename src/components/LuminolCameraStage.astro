@@ -26,26 +26,16 @@ const tabs = isZh
 <section id="luminol-stage" class="border-t border-[var(--border-subtle)] bg-[#050506]">
   <div class="reveal mx-auto max-w-[1240px] px-4 sm:px-10 py-16 sm:py-28">
     <!-- Section Header -->
-    <div class="flex flex-col gap-4 sm:gap-5 md:flex-row md:items-end md:justify-between">
-      <div class="max-w-2xl space-y-2.5 sm:space-y-3">
-        <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-          {isZh ? 'LUMINOL · 实机能力交互演示' : 'LUMINOL · LIVE IN-CAMERA SIMULATOR'}
-        </p>
-        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
-          {isZh ? '直接在机背屏幕上，试一试 Luminol。' : 'Test Luminol directly on the DC-S5.'}
-        </h2>
-        <p class="text-[14px] sm:text-[15px] leading-[1.65] sm:leading-[1.7] text-[var(--text-secondary)]">
-          {isZh
-            ? '切换功能模块，或在机背屏幕上左右拖拽滑块；也可以直接点按机身上的 MENU/SET 与 DISP. 实体键。'
-            : 'Switch firmware plugins, drag the live split slider on the LCD, or press the physical MENU/SET and DISP. buttons on the camera body.'}
-        </p>
-      </div>
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+        {isZh ? '直接在机背屏幕上，试一试 Luminol。' : 'Try Luminol directly on the DC-S5.'}
+      </h2>
 
       <a
         href={localizePath('/plugins', locale)}
-        class="shrink-0 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-[var(--text-primary)] transition-colors"
+        class="shrink-0 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
       >
-        <span>{isZh ? '全部 13 个插件与 LIST.TXT 配置器' : 'All 13 plugins & LIST.TXT builder'}</span>
+        <span>{isZh ? '全部 13 个插件' : 'All 13 plugins'}</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -278,10 +268,6 @@ const tabs = isZh
             DISP.
           </button>
         </div>
-
-        <p class="mt-1 hidden sm:block font-mono text-[11px] tracking-[0.1em] text-[var(--text-muted)]">
-          {isZh ? '提示：可直接点按机身右侧 MENU/SET 呼出机内菜单，或点 DISP. 显隐参数' : 'TIP: PRESS PHYSICAL MENU/SET OR DISP. ON THE CAMERA BODY'}
-        </p>
       </div>
 
       <!-- Right: Tactile Firmware Controls -->
@@ -313,12 +299,12 @@ const tabs = isZh
         <div data-stage-panel="lut" class="space-y-4 sm:space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-6">
           <div>
             <h3 class="text-[17px] font-semibold text-[var(--text-primary)]">
-              {isZh ? '实时 3D LUT 监看与直出' : 'Real-Time 3D LUT & JPEG Baking'}
+              {isZh ? '实时 3D LUT' : 'Real-Time 3D LUT'}
             </h3>
-            <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+            <p class="mt-1 text-[13.5px] text-[var(--text-secondary)]">
               {isZh
-                ? 'SD 卡直读 .S5L / .CUBE，取景同步预览并机内直出 24MP JPEG（约 450ms/张），支持强度调节与格调自动匹配。'
-                : 'Reads .S5L / .CUBE directly from SD card for live EVF monitoring and 24MP in-camera JPEG baking (~450ms/shot).'}
+                ? 'SD 卡直读 .CUBE / .S5L，实时监看并直出 24MP JPEG。'
+                : 'Load .CUBE / .S5L from SD for live preview and 24MP JPEG output.'}
             </p>
           </div>
 
@@ -359,12 +345,12 @@ const tabs = isZh
         <div data-stage-panel="hdr" class="hidden space-y-4 sm:space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-6">
           <div>
             <h3 class="text-[17px] font-semibold text-[var(--text-primary)]">
-              {isZh ? '机内 HDR 增益图直出' : 'In-Camera HDR Gain Map'}
+              {isZh ? '机内 HDR 增益图' : 'In-Camera HDR Gain Map'}
             </h3>
-            <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+            <p class="mt-1 text-[13.5px] text-[var(--text-secondary)]">
               {isZh
-                ? '通过 hdrgm.s5p 保留完整高光动态范围并写入标准 Gain Map，在支持 HDR 的手机与显示器上呈现通透高光层次。'
-                : 'Preserves full highlight headroom via hdrgm.s5p with standard HDR Gain Maps for luminous playback on modern displays.'}
+                ? '写入标准 Ultra HDR Gain Map，在 HDR 屏上呈现完整高光层次。'
+                : 'Writes standard Ultra HDR Gain Maps for true peak highlights.'}
             </p>
           </div>
 
@@ -398,12 +384,12 @@ const tabs = isZh
         <div data-stage-panel="opengate" class="hidden space-y-4 sm:space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-6">
           <div>
             <h3 class="text-[17px] font-semibold text-[var(--text-primary)]">
-              {isZh ? '6K 3:2 片门全开与 400M ALL-I' : '6K 3:2 Open Gate & 400M ALL-I'}
+              {isZh ? '6K 3:2 片门全开' : '6K 3:2 Open Gate'}
             </h3>
-            <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+            <p class="mt-1 text-[13.5px] text-[var(--text-secondary)]">
               {isZh
-                ? '调用全画幅传感器完整 3:2 高度（多出 33% 纵向空间），一次拍摄兼顾横屏电影与竖屏裁切，同时解除 30 分钟录制上限。'
-                : 'Uses the full 3:2 sensor height (+33% vertical area) for simultaneous cinema and vertical framing, with no 30-min cap.'}
+                ? '释放全画幅完整 3:2 高度（+33%），同时解除 30 分钟录制上限。'
+                : 'Full 3:2 sensor height (+33%) with no 30-minute recording cap.'}
             </p>
           </div>
 
@@ -441,12 +427,12 @@ const tabs = isZh
         <div data-stage-panel="scopes" class="hidden space-y-4 sm:space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-6">
           <div>
             <h3 class="text-[17px] font-semibold text-[var(--text-primary)]">
-              {isZh ? '硬件波形图与电影录制红框' : 'Hardware Waveform & REC Tally'}
+              {isZh ? '硬件波形图与录制红框' : 'Hardware Scopes & REC Tally'}
             </h3>
-            <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+            <p class="mt-1 text-[13.5px] text-[var(--text-secondary)]">
               {isZh
-                ? 'wfm.s5p 直驱机身硬件示波器（零 CPU 像素开销）；cinhud.s5p 提供醒目录制红框、机身温度监控与超长录制计时。'
-                : 'wfm.s5p drives native hardware scopes with zero CPU pixel cost; cinhud.s5p adds red REC tally and thermal telemetry.'}
+                ? '零 CPU 负担硬件示波器，搭配 REC 红框与温控状态栏。'
+                : 'Zero-CPU hardware waveform paired with REC tally and thermals.'}
             </p>
           </div>
 
