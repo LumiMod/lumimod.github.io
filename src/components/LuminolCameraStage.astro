@@ -13,8 +13,15 @@ const isZh = locale === 'zh';
   <div class="mx-auto max-w-[1240px] px-4 sm:px-10 py-14 sm:py-28">
     <!-- Section Header -->
     <div class="reveal flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
-        {isZh ? '向下滚动，在机背屏幕上逐项体验 Luminol。' : 'Scroll to experience Luminol on the DC-S5.'}
+      <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] leading-[1.18]">
+        {isZh ? (
+          <>
+            <span class="inline-block">一台 S5，</span>
+            <span class="inline-block">解锁完整影像潜能。</span>
+          </>
+        ) : (
+          'One DC-S5. Every flagship capability.'
+        )}
       </h2>
 
       <a
@@ -28,11 +35,11 @@ const isZh = locale === 'zh';
 
     <!-- Scrollytelling Grid: Sticky Real DC-S5 Camera (Desktop Left + Mobile Top) + 4 Scroll Chapters -->
     <div class="mt-6 sm:mt-14 grid grid-cols-1 items-start gap-6 lg:gap-12 lg:grid-cols-12">
-      <!-- Sticky Real DC-S5 Camera Stage -->
-      <div class="sticky top-[56px] sm:top-[64px] lg:top-24 z-30 lg:col-span-7 -mx-4 px-4 py-2.5 lg:mx-0 lg:px-0 lg:py-0 bg-[var(--bg-base)]/92 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border-b border-[var(--border-subtle)] lg:border-b-0">
+      <!-- Sticky Real DC-S5 Camera Stage (solid opaque mobile header mask + centered on desktop) -->
+      <div class="sticky top-0 lg:top-[max(5.5rem,calc(50svh-245px))] z-30 lg:col-span-7 -mx-4 px-4 pt-[64px] sm:pt-[70px] pb-2.5 lg:mx-0 lg:px-0 lg:py-0 bg-[var(--bg-base)] lg:bg-transparent border-b border-[var(--border-subtle)] lg:border-b-0 shadow-[0_12px_28px_rgba(0,0,0,0.35)] lg:shadow-none">
         <div
           id="rear-camera-stage"
-          class="camera-studio-glow camera-stage relative mx-auto w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[660px] py-1 lg:py-2 select-none"
+          class="camera-studio-glow camera-stage relative mx-auto w-full max-w-[min(300px,78vw)] sm:max-w-[380px] lg:max-w-[min(640px,52vw)] py-1 lg:py-2 select-none"
         >
           <div id="rear-camera-wrap" class="camera-tilt relative w-full">
             <!-- Real High-Res Official DC-S5 Rear Body -->
@@ -276,7 +283,7 @@ const isZh = locale === 'zh';
       </div>
 
       <!-- Right (Desktop) / Below Sticky Camera (Mobile): 4 Scroll-Driven Interactive Story Chapters -->
-      <div class="lg:col-span-5 space-y-6 sm:space-y-10 lg:space-y-24 lg:py-10">
+      <div class="lg:col-span-5 space-y-6 sm:space-y-10 lg:space-y-32 lg:py-16">
         <!-- Chapter 1: Real-Time 3D LUT -->
         <article
           data-story-chapter="lut"
@@ -290,8 +297,8 @@ const isZh = locale === 'zh';
           </div>
           <p class="text-[14px] leading-relaxed text-[var(--text-secondary)]">
             {isZh
-              ? 'SD 卡直读 .CUBE / .S5L，滚动自动拉开对比，支持悬停切换风格与实时调节强度。'
-              : 'Load .CUBE / .S5L directly from SD. Scroll to sweep the comparison, or hover presets below.'}
+              ? 'SD 卡直读 .CUBE 与 .S5L，取景实时监看并机内直出 24MP 调色 JPEG。'
+              : 'Load .CUBE & .S5L directly from SD for live EVF monitoring and 24MP in-camera JPEG output.'}
           </p>
 
           <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
@@ -335,8 +342,8 @@ const isZh = locale === 'zh';
           </div>
           <p class="text-[14px] leading-relaxed text-[var(--text-secondary)]">
             {isZh
-              ? '写入标准 Ultra HDR Gain Map，滚入即在支持的 HDR 屏幕上触发真实峰值高光。'
-              : 'Writes standard Ultra HDR Gain Maps that trigger true peak highlight luminance on HDR displays.'}
+              ? '保留完整高光动态范围并写入标准 Ultra HDR 增益图，在 HDR 屏幕呈现通透高光层次。'
+              : 'Preserves full highlight headroom with standard Ultra HDR Gain Maps for luminous playback.'}
           </p>
 
           <div class="grid grid-cols-2 gap-2.5">
@@ -377,8 +384,8 @@ const isZh = locale === 'zh';
           </div>
           <p class="text-[14px] leading-relaxed text-[var(--text-secondary)]">
             {isZh
-              ? '滚动时上下黑边自动退开，释放全画幅完整 3:2 高度（+33%）并解除 30 分钟限制。'
-              : 'Watch the 16:9 letterbox retract as you scroll — unlocking +33% vertical height and unlimited recording.'}
+              ? '调用全画幅完整 3:2 传感器高度（+33%），一次拍摄兼顾横屏电影与竖屏裁切，解除 30 分钟限制。'
+              : 'Captures the full 3:2 sensor height (+33%) for simultaneous cinema & vertical framing, with no 30-min cap.'}
           </p>
 
           <div class="grid grid-cols-2 gap-2.5">

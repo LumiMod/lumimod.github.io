@@ -51,7 +51,7 @@ const categories = isZh
             type="button"
             data-cat={cat.id}
             class:list={[
-              'cat-btn shrink-0 border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer',
+              'cat-btn shrink-0 rounded-full border px-4 py-1.5 font-mono text-xs transition-all duration-200 cursor-pointer',
               idx === 0
                 ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)]'
                 : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
@@ -74,7 +74,7 @@ const categories = isZh
             data-category={plugin.category}
             data-file={plugin.file}
             data-base={plugin.base}
-            class="plugin-card flex flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--border-strong)]"
+            class="plugin-card hover-lift flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 transition-all hover:border-[var(--border-strong)]"
           >
             <div>
               <div class="flex items-center justify-between gap-2">
@@ -82,7 +82,7 @@ const categories = isZh
                   <input
                     type="checkbox"
                     data-plugin-check={plugin.file}
-                    class="h-4 w-4 accent-[var(--text-primary)] cursor-pointer"
+                    class="h-4 w-4 rounded accent-[var(--text-primary)] cursor-pointer"
                   />
                   <code class="font-mono text-[13px] font-semibold text-[var(--text-primary)]">
                     {plugin.file}
@@ -90,7 +90,7 @@ const categories = isZh
                 </label>
                 <span
                   class:list={[
-                    'font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border',
+                    'rounded-full font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 border',
                     plugin.base === 'NET'
                       ? 'border-[var(--accent-amber)]/50 text-[var(--accent-amber)]'
                       : 'border-[var(--border-subtle)] text-[var(--text-muted)]',
@@ -118,12 +118,17 @@ const categories = isZh
       </div>
 
       <!-- Sticky LIST.TXT Builder -->
-      <aside class="lg:col-span-4 lg:sticky lg:top-24 border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-            A:\MODS\LIST.TXT
-          </span>
-          <span id="base-req-badge" class="font-mono text-[10.5px] border border-[var(--border-subtle)] px-2 py-0.5 text-[var(--text-secondary)]">
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+              A:\MODS\LIST.TXT
+            </span>
+            <span id="selected-count-badge" class="rounded-full bg-[var(--text-primary)]/10 px-2 py-0.5 font-mono text-[10px] text-[var(--text-primary)]">
+              5
+            </span>
+          </div>
+          <span id="base-req-badge" class="rounded-full font-mono text-[10.5px] border border-[var(--border-subtle)] px-2.5 py-0.5 text-[var(--text-secondary)]">
             DEVKIT_BASE
           </span>
         </div>
@@ -138,7 +143,7 @@ const categories = isZh
               <button
                 type="button"
                 data-preset={preset.files.join(',')}
-                class="preset-btn text-left border border-[var(--border-subtle)] px-3 py-2 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
+                class="preset-btn rounded-xl text-left border border-[var(--border-subtle)] px-3.5 py-2.5 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
               >
                 <div class="text-xs font-medium text-[var(--text-primary)]">{preset.name[locale]}</div>
                 <div class="text-[11px] text-[var(--text-muted)] mt-0.5">{preset.desc[locale]}</div>
@@ -151,36 +156,45 @@ const categories = isZh
         <div class="mt-5">
           <pre
             id="list-output"
-            class="min-h-[170px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-4 font-mono text-xs leading-6 text-[var(--text-primary)] overflow-x-auto"
+            class="min-h-[170px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-base)] p-4 font-mono text-xs leading-6 text-[var(--text-primary)] overflow-x-auto"
           ></pre>
         </div>
 
-        <div id="net-warning" class="hidden mt-3 border-l-2 border-[var(--accent-amber)] bg-[var(--bg-base)] px-3 py-2 text-[12px] text-[var(--text-secondary)]">
+        <div id="net-warning" class="hidden mt-3 rounded-lg border-l-2 border-[var(--accent-amber)] bg-[var(--bg-base)] px-3 py-2 text-[12px] text-[var(--text-secondary)]">
           {isZh
             ? '当前包含无线插件（lumixlab / netssh），需要刷入 DEVKIT_NET 底座固件。'
             : 'Includes wireless modules (lumixlab / netssh), which require DEVKIT_NET base firmware.'}
         </div>
 
-        <div class="mt-4 flex items-center gap-2">
+        <div class="mt-4 flex flex-col gap-2">
           <button
-            id="copy-list-btn"
+            id="download-list-btn"
             type="button"
-            class="flex-1 h-10 bg-[var(--text-primary)] text-[var(--bg-base)] text-xs font-medium transition-opacity hover:opacity-90 cursor-pointer"
+            class="h-10 w-full rounded-full bg-[var(--text-primary)] text-[var(--bg-base)] text-xs font-medium transition-opacity hover:opacity-90 active:scale-[0.98] cursor-pointer"
           >
-            {isZh ? '复制 LIST.TXT 内容' : 'Copy LIST.TXT'}
+            {isZh ? '一键下载 LIST.TXT 文件' : 'Download LIST.TXT'}
           </button>
-          <a
-            href={localizePath('/docs/plugins-manual', locale)}
-            class="inline-flex h-10 items-center border border-[var(--border-strong)] px-3.5 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
-          >
-            {isZh ? '完整手册' : 'Manual'}
-          </a>
+          <div class="flex items-center gap-2">
+            <button
+              id="copy-list-btn"
+              type="button"
+              class="flex-1 h-9 rounded-full border border-[var(--border-strong)] text-[var(--text-primary)] text-xs font-medium transition-colors hover:bg-[var(--bg-surface)] cursor-pointer"
+            >
+              {isZh ? '复制内容' : 'Copy Text'}
+            </button>
+            <a
+              href={localizePath('/docs/plugins-manual', locale)}
+              class="inline-flex h-9 items-center rounded-full border border-[var(--border-subtle)] px-4 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              {isZh ? '完整手册' : 'Manual'}
+            </a>
+          </div>
         </div>
       </aside>
     </div>
   </section>
 
-  <script is:inline define:vars={{ copiedText: isZh ? '已复制 ✓' : 'Copied ✓', copyText: isZh ? '复制 LIST.TXT 内容' : 'Copy LIST.TXT' }}>
+  <script is:inline define:vars={{ copiedText: isZh ? '已复制 ✓' : 'Copied ✓', copyText: isZh ? '复制内容' : 'Copy Text' }}>
     (function () {
       const checks = Array.from(document.querySelectorAll('[data-plugin-check]'));
       const cards = Array.from(document.querySelectorAll('[data-plugin-card]'));
@@ -188,8 +202,10 @@ const categories = isZh
       const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
       const output = document.getElementById('list-output');
       const netBadge = document.getElementById('base-req-badge');
+      const countBadge = document.getElementById('selected-count-badge');
       const netWarn = document.getElementById('net-warning');
       const copyBtn = document.getElementById('copy-list-btn');
+      const downloadBtn = document.getElementById('download-list-btn');
 
       const defaultFiles = ['lut17.s5p', 'v_patch.s5p', 'sfx.s5p', 'shutoff.s5p', 'sd_fix.s5p'];
 
@@ -206,6 +222,16 @@ const categories = isZh
           .filter((cb) => cb.checked)
           .map((cb) => cb.getAttribute('data-plugin-check'));
 
+        // Highlight checked cards cleanly
+        cards.forEach((card) => {
+          const file = card.getAttribute('data-file');
+          const active = selected.includes(file);
+          card.classList.toggle('border-[var(--border-strong)]', active);
+          card.classList.toggle('border-[var(--border-subtle)]', !active);
+        });
+
+        if (countBadge) countBadge.textContent = String(selected.length);
+
         const needsNet = selected.some((f) => f === 'lumixlab.s5p' || f === 'netssh.s5p');
         if (netBadge) {
           netBadge.textContent = needsNet ? 'DEVKIT_NET' : 'DEVKIT_BASE';
@@ -217,7 +243,7 @@ const categories = isZh
         const header = '# LumiMod Luminol — A:\\MODS\\LIST.TXT\n';
         if (output) {
           output.textContent =
-            selected.length > 0 ? header + selected.join('\n') : header + '# (No plugins selected)';
+            selected.length > 0 ? header + selected.join('\n') + '\n' : header + '# (No plugins selected)\n';
         }
       }
 
@@ -246,6 +272,19 @@ const categories = isZh
             card.style.display = cat === 'all' || c === cat ? '' : 'none';
           });
         });
+      });
+
+      downloadBtn?.addEventListener('click', () => {
+        if (!output) return;
+        const blob = new Blob([output.textContent || ''], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'LIST.TXT';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
       });
 
       copyBtn?.addEventListener('click', async () => {

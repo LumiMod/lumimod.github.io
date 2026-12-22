@@ -20,7 +20,7 @@ const copy = isZh
   ? {
       title: 'LumiMod — For a better lumix.',
       h1: '让 LUMIX 更进一步。',
-      sub: 'DC-S5 / S5D 开源插件与离线工具。',
+      sub: '为 DC-S5 解锁 6K 片门全开、机内实时 LUT 与真 HDR，全部运行在 SD 卡上。',
       ctaPrimary: '开始使用',
       ctaSecondary: '下载 LumixTool',
       luminolTitle: 'Luminol',
@@ -82,15 +82,15 @@ const copy = isZh
           desc: '底座装完显示 Ver.2.0，任何时候放入官方固件即可原生一键刷回。',
         },
       ],
-      endTitle: '几分钟上手，全程离线。',
-      endSub: '先读快速开始了解准备事项，再下载 LumixTool 按引导完成。',
+      endTitle: '现在，唤醒你的 LUMIX。',
+      endSub: '',
       endBtn1: '阅读快速开始',
       endBtn2: 'GitHub 开源仓库',
     }
   : {
       title: 'LumiMod — For a better lumix.',
       h1: 'For a better lumix.',
-      sub: 'Open-source plugins & offline tools for DC-S5 / S5D.',
+      sub: '6K Open Gate, real-time 3D LUTs, and in-camera HDR for DC-S5 — running cleanly from your SD card.',
       ctaPrimary: 'Get Started',
       ctaSecondary: 'Download LumixTool',
       luminolTitle: 'Luminol',
@@ -152,60 +152,63 @@ const copy = isZh
           desc: 'Base reports Ver.2.0 after install, so official Panasonic V2.90 flashes back natively anytime.',
         },
       ],
-      endTitle: 'Ready in minutes. 100% offline.',
-      endSub: 'Start with the 1-minute overview, then connect your camera with LumixTool.',
+      endTitle: 'Unlock your LUMIX today.',
+      endSub: '',
       endBtn1: 'Read Getting Started',
       endBtn2: 'Browse GitHub',
     };
 ---
 
 <BaseLayout title={copy.title} locale={locale} fullBleed={true}>
-  <!-- Full-Screen Mechanical Shutter-Curtain Ceremony (100svh, click/scroll to skip anytime) -->
+  <!-- Dual-Blade Mechanical Focal-Plane Shutter Ceremony (click/touch/scroll to skip anytime) -->
   <div id="shutter-curtain" class="shutter-curtain px-5 select-none cursor-pointer" aria-hidden="true">
-    <!-- Subtle 4-corner optical viewfinder brackets -->
-    <span class="pointer-events-none absolute top-4 left-4 sm:top-7 sm:left-7 h-4 w-4 sm:h-5 sm:w-5 border-t border-l border-[var(--border-strong)]"></span>
-    <span class="pointer-events-none absolute top-4 right-4 sm:top-7 sm:right-7 h-4 w-4 sm:h-5 sm:w-5 border-t border-r border-[var(--border-strong)]"></span>
-    <span class="pointer-events-none absolute bottom-4 left-4 sm:bottom-7 sm:left-7 h-4 w-4 sm:h-5 sm:w-5 border-b border-l border-[var(--border-strong)]"></span>
-    <span class="pointer-events-none absolute bottom-4 right-4 sm:bottom-7 sm:right-7 h-4 w-4 sm:h-5 sm:w-5 border-b border-r border-[var(--border-strong)]"></span>
+    <div class="shutter-blade-top"></div>
+    <div class="shutter-blade-bot"></div>
+    <div class="shutter-seam"></div>
 
-    <div class="flex flex-col items-center text-center max-w-3xl">
+    <!-- Subtle 4-corner optical viewfinder brackets -->
+    <div class="shutter-corners pointer-events-none fixed inset-0 z-10">
+      <span class="absolute top-4 left-4 sm:top-7 sm:left-7 h-4 w-4 sm:h-5 sm:w-5 border-t border-l border-[var(--border-strong)]"></span>
+      <span class="absolute top-4 right-4 sm:top-7 sm:right-7 h-4 w-4 sm:h-5 sm:w-5 border-t border-r border-[var(--border-strong)]"></span>
+      <span class="absolute bottom-4 left-4 sm:bottom-7 sm:left-7 h-4 w-4 sm:h-5 sm:w-5 border-b border-l border-[var(--border-strong)]"></span>
+      <span class="absolute bottom-4 right-4 sm:bottom-7 sm:right-7 h-4 w-4 sm:h-5 sm:w-5 border-b border-r border-[var(--border-strong)]"></span>
+    </div>
+
+    <div class="shutter-center-content flex flex-col items-center text-center max-w-3xl">
       <div class="curtain-mark h-14 w-14 border border-[var(--border-strong)] overflow-hidden">
         <LumiModLogo variant="mark" class="h-full w-full" />
       </div>
 
-      <div class="curtain-line mt-7 h-px w-24 bg-[var(--border-strong)]"></div>
+      <div class="curtain-line mt-6 h-px w-24 bg-[var(--border-strong)]"></div>
 
-      <p class="curtain-text mt-7 text-[clamp(1.75rem,3.8vw,3rem)] font-semibold tracking-[-0.035em] text-[var(--text-primary)] [text-wrap:balance]">
+      <p class="curtain-text mt-6 text-[clamp(1.75rem,3.8vw,3rem)] font-semibold tracking-[-0.035em] text-[var(--text-primary)] [text-wrap:balance]">
         {isZh ? '让 LUMIX 更进一步。' : 'For a better lumix.'}
       </p>
     </div>
   </div>
 
-  <!-- Ceremonial 100svh Full-Screen Hero -->
-  <section class="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[var(--bg-base)] px-4 sm:px-10 pt-20 pb-6 sm:pt-28 sm:pb-10">
-    <!-- Subtle overhead studio key-light bloom -->
-    <div
-      class="pointer-events-none absolute inset-x-0 top-[20%] mx-auto h-[520px] w-[780px] max-w-full rounded-full opacity-80"
-      style="background: radial-gradient(ellipse at center, var(--border-subtle) 0%, transparent 70%);"
-    ></div>
+  <!-- Ceremonial 100svh Full-Screen Hero with Seamless Full-Bleed Studio Dome -->
+  <section id="hero-section" class="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[var(--bg-base)] px-4 sm:px-10 pt-20 pb-6 sm:pt-24 sm:pb-9">
+    <!-- Seamless full-bleed radial studio lighting (zero hard edges at any viewport ratio) -->
+    <div id="hero-studio-dome" class="hero-studio-dome pointer-events-none absolute inset-0"></div>
 
     <!-- Top Editorial Typography -->
     <div class="relative z-10 mx-auto max-w-4xl text-center">
-      <h1 class="hero-stagger text-[clamp(2.1rem,8.5vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--text-primary)] [text-wrap:balance]" style="transition-delay: 0.1s;">
+      <h1 class="hero-stagger text-[clamp(2.1rem,7.2vw,4.4rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--text-primary)] [text-wrap:balance]" style="transition-delay: 0.12s;">
         {copy.h1}
       </h1>
 
-      <p class="hero-stagger mx-auto mt-3 sm:mt-4 max-w-xl text-[14.5px] sm:text-[17px] leading-[1.6] text-[var(--text-secondary)] [text-wrap:balance]" style="transition-delay: 0.2s;">
+      <p class="hero-stagger mx-auto mt-3 sm:mt-4 max-w-2xl text-[14.5px] sm:text-[17px] leading-[1.6] text-[var(--text-secondary)] [text-wrap:balance]" style="transition-delay: 0.22s;">
         {copy.sub}
       </p>
 
-      <div class="hero-stagger mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5" style="transition-delay: 0.34s;">
+      <div class="hero-stagger mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5" style="transition-delay: 0.32s;">
         <a
           href={localizePath('/docs/getting-started', locale)}
-          class="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full bg-[var(--text-primary)] px-5 sm:px-7 text-[13.5px] sm:text-[14px] font-medium text-[var(--bg-base)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+          class="group inline-flex h-10 sm:h-11 items-center gap-2 rounded-full bg-[var(--text-primary)] px-5 sm:px-7 text-[13.5px] sm:text-[14px] font-medium text-[var(--bg-base)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
         >
           <span>{copy.ctaPrimary}</span>
-          <span aria-hidden="true">→</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
         </a>
         <a
           href={lumixTool.url}
@@ -221,14 +224,14 @@ const copy = isZh
       </div>
     </div>
 
-    <!-- Monumental Center DC-S5 Hardware Stage -->
+    <!-- Monumental Center DC-S5 Hardware Stage (aspect-ratio safe on 720p laptops, 4K & phones) -->
     <div
       id="hero-camera-stage"
-      class="hero-camera-reveal camera-studio-glow camera-stage relative z-10 mx-auto my-auto flex w-full max-w-[1040px] items-center justify-center py-3 cursor-grab active:cursor-grabbing"
-      style="transition-delay: 0.18s;"
+      class="hero-camera-reveal camera-stage relative z-10 mx-auto my-auto flex w-full max-w-[1080px] items-center justify-center py-2 cursor-grab active:cursor-grabbing"
+      style="transition-delay: 0.16s;"
     >
       <!-- Left Optical Callouts (Reveal smoothly on hover or scroll) -->
-      <div class="pointer-events-none hidden lg:flex flex-col gap-14 items-end text-right w-56 pr-5">
+      <div class="pointer-events-none hidden lg:flex flex-col gap-12 items-end text-right w-56 pr-5">
         <div class="hero-callout" data-hero-callout>
           <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--text-muted)]">v_patch.s5p</div>
           <div class="mt-0.5 text-[14px] font-medium text-[var(--text-primary)]">
@@ -246,14 +249,14 @@ const copy = isZh
       </div>
 
       <!-- Center Camera Scroll Rig -->
-      <div id="hero-camera-scroll-rig" class="camera-scroll-rig flex-shrink-0">
+      <div id="hero-camera-scroll-rig" class="camera-scroll-rig flex-shrink-0 flex justify-center">
         <img
           id="hero-camera-img"
           src="/images/dc-s5-front.webp?v=3"
           alt="Panasonic LUMIX DC-S5"
           width="680"
-          height="510"
-          class="camera-tilt w-[82vw] max-w-[300px] sm:w-full sm:max-w-[440px] lg:max-w-[480px] h-auto object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.45)] select-none pointer-events-none"
+          height="475"
+          class="camera-tilt max-h-[38svh] sm:max-h-[42svh] lg:max-h-[47svh] w-auto max-w-[84vw] object-contain drop-shadow-[0_28px_52px_rgba(0,0,0,0.5)] select-none pointer-events-none"
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -261,7 +264,7 @@ const copy = isZh
       </div>
 
       <!-- Right Optical Callouts (Reveal smoothly on hover or scroll) -->
-      <div class="pointer-events-none hidden lg:flex flex-col gap-14 items-start text-left w-56 pl-5">
+      <div class="pointer-events-none hidden lg:flex flex-col gap-12 items-start text-left w-56 pl-5">
         <div class="hero-callout" data-hero-callout>
           <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--text-muted)]">A:\S5_DK.BIN</div>
           <div class="mt-0.5 text-[14px] font-medium text-[var(--text-primary)]">
@@ -348,7 +351,7 @@ const copy = isZh
         curtain?.remove();
         document.body.classList.add('ceremony-done');
       } else {
-        const timer = setTimeout(liftCurtain, 1450);
+        const timer = setTimeout(liftCurtain, 1100);
         const skip = () => {
           clearTimeout(timer);
           liftCurtain();
@@ -359,8 +362,20 @@ const copy = isZh
         window.addEventListener('keydown', skip, { once: true });
       }
 
-      // 1. Tactile 3D tilt + studio light tracking for camera stages (desktop hover devices only)
+      // 1. Tactile 3D tilt + full-bleed studio dome light tracking (desktop hover devices only)
       const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const heroDome = document.getElementById('hero-studio-dome');
+      const heroSec = document.getElementById('hero-section');
+      if (canHover && heroSec && heroDome && !reduced) {
+        heroSec.addEventListener('pointermove', (e) => {
+          const r = heroSec.getBoundingClientRect();
+          const px = ((e.clientX - r.left) / r.width) * 100;
+          const py = ((e.clientY - r.top) / r.height) * 100;
+          heroDome.style.setProperty('--dome-x', `${(50 + (px - 50) * 0.22).toFixed(1)}%`);
+          heroDome.style.setProperty('--dome-y', `${(56 + (py - 56) * 0.18).toFixed(1)}%`);
+        });
+      }
+
       function bindCameraTilt(stageId, targetId, maxDeg) {
         const stage = document.getElementById(stageId);
         const target = document.getElementById(targetId);
@@ -373,14 +388,10 @@ const copy = isZh
           const rx = (0.5 - ny) * maxDeg * 2;
           const ry = (nx - 0.5) * maxDeg * 2;
           target.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.015)`;
-          stage.style.setProperty('--glow-x', `${(nx * 100).toFixed(1)}%`);
-          stage.style.setProperty('--glow-y', `${(ny * 100).toFixed(1)}%`);
         });
 
         const reset = () => {
           target.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-          stage.style.setProperty('--glow-x', '50%');
-          stage.style.setProperty('--glow-y', '54%');
         };
         stage.addEventListener('pointerleave', reset);
         stage.addEventListener('pointercancel', reset);

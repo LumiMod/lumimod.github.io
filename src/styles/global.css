@@ -55,22 +55,30 @@ html.light {
   }
 }
 
-.camera-studio-glow {
+/* Seamless full-bleed studio dome (zero edge clipping at any aspect ratio) */
+.hero-studio-dome {
   background: radial-gradient(
-    ellipse 58% 48% at var(--glow-x, 50%) var(--glow-y, 54%),
-    rgba(255, 255, 255, 0.095) 0%,
-    rgba(255, 255, 255, 0.025) 45%,
-    transparent 74%
+    ellipse 74% 58% at var(--dome-x, 50%) var(--dome-y, 56%),
+    rgba(255, 255, 255, 0.072) 0%,
+    rgba(255, 255, 255, 0.036) 24%,
+    rgba(255, 255, 255, 0.013) 48%,
+    rgba(255, 255, 255, 0.003) 68%,
+    transparent 86%
   );
-  transition: background 0.15s ease-out;
+  transition: background 0.2s ease-out;
+}
+html.light .hero-studio-dome {
+  background: radial-gradient(
+    ellipse 72% 56% at var(--dome-x, 50%) var(--dome-y, 56%),
+    rgba(0, 0, 0, 0.048) 0%,
+    rgba(0, 0, 0, 0.02) 32%,
+    rgba(0, 0, 0, 0.005) 58%,
+    transparent 82%
+  );
 }
 
-html.light .camera-studio-glow {
-  background: radial-gradient(
-    ellipse 58% 48% at var(--glow-x, 50%) var(--glow-y, 54%),
-    rgba(0, 0, 0, 0.055) 0%,
-    transparent 72%
-  );
+.camera-studio-glow {
+  background: transparent;
 }
 
 /* Floating frosted-pill navbar with scroll morph & pointer sheen */
@@ -200,22 +208,74 @@ html.light .nav-slider-pill {
   will-change: transform;
 }
 
-/* Mechanical Shutter-Curtain Opening Ceremony (LumiMod Signature) */
+/* Dual-Blade Mechanical Focal-Plane Shutter Ceremony (LumiMod Signature) */
 .shutter-curtain {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background-color: var(--bg-base);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+  pointer-events: auto;
+}
+.shutter-blade-top,
+.shutter-blade-bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background-color: var(--bg-base);
+  transition: transform 0.92s cubic-bezier(0.83, 0, 0.17, 1);
   will-change: transform;
 }
+.shutter-blade-top {
+  top: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.shutter-blade-bot {
+  bottom: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.shutter-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, var(--text-primary) 50%, transparent 95%);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: opacity 0.25s ease;
+  animation: shutterSeamFlash 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+@keyframes shutterSeamFlash {
+  0% { transform: scaleX(0); opacity: 0; }
+  45% { transform: scaleX(0.65); opacity: 0.38; }
+  85% { transform: scaleX(1); opacity: 0.65; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.shutter-center-content {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
 .shutter-curtain.is-lifted {
-  transform: translateY(-100%);
   pointer-events: none;
+}
+.shutter-curtain.is-lifted .shutter-blade-top {
+  transform: translateY(-102%);
+}
+.shutter-curtain.is-lifted .shutter-blade-bot {
+  transform: translateY(102%);
+}
+.shutter-curtain.is-lifted .shutter-center-content,
+.shutter-curtain.is-lifted .shutter-corners {
+  opacity: 0;
+  transform: scale(0.94);
+}
+.shutter-corners {
+  transition: opacity 0.3s ease;
 }
 
 @keyframes curtainLineExpand {
@@ -223,46 +283,51 @@ html.light .nav-slider-pill {
   100% { transform: scaleX(1); opacity: 1; }
 }
 @keyframes curtainTextReveal {
-  0% { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  0% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
   100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 @keyframes curtainMarkReveal {
-  0% { opacity: 0; transform: scale(0.88); }
+  0% { opacity: 0; transform: scale(0.84); }
   100% { opacity: 1; transform: scale(1); }
 }
 .curtain-mark {
   animation: curtainMarkReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
 .curtain-line {
-  animation: curtainLineExpand 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  animation: curtainLineExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
 }
 .curtain-text {
-  animation: curtainTextReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
-}
-.curtain-sub {
-  animation: curtainTextReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
+  animation: curtainTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
 }
 
-/* Ceremonial Full-Screen Opening Animations (triggered once curtain lifts) */
+/* Ceremonial Full-Screen Opening Animations (Optical Focus Pull once shutter parts) */
 .hero-stagger {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(18px);
+  filter: blur(4px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .hero-camera-reveal {
   opacity: 0;
-  transform: translateY(24px) scale(0.93);
-  filter: brightness(0.55);
-  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), filter 1.25s ease;
+  transform: translateY(20px) scale(0.93);
+  filter: blur(8px) brightness(0.65);
+  transition:
+    opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 body.ceremony-done .hero-stagger {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
 }
 body.ceremony-done .hero-camera-reveal {
   opacity: 1;
   transform: translateY(0) scale(1);
-  filter: brightness(1);
+  filter: blur(0) brightness(1);
 }
 
 @keyframes scrollHairline {

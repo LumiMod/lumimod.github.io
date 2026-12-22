@@ -156,87 +156,74 @@ const { lumixTool } = await getLatestReleases();
             <span class="pointer-events-none absolute -bottom-2.5 left-1/2 h-3 w-6 -translate-x-1/2 rounded-b bg-[#27272e] border border-white/15"></span>
           </div>
 
-          <!-- Mobile Vertical Braided USB-C OTG Cable connecting Phone bottom -> DC-S5 below -->
-          <div class="relative z-10 flex sm:hidden flex-col items-center h-16 w-20 pointer-events-none">
-            <svg viewBox="0 0 80 72" class="h-full w-full overflow-visible" fill="none">
-              <path
-                d="M 40 2 C 40 28, 40 44, 40 70"
-                stroke="rgba(0,0,0,0.65)"
-                stroke-width="7"
-                stroke-linecap="round"
-              />
-              <path
-                d="M 40 2 C 40 28, 40 44, 40 70"
-                stroke="#2c2c34"
-                stroke-width="4.5"
-                stroke-linecap="round"
-              />
-              <path
-                d="M 40 2 C 40 28, 40 44, 40 70"
-                stroke="rgba(255,255,255,0.22)"
-                stroke-width="1"
-                stroke-linecap="round"
-              />
-              <path
-                d="M 40 2 C 40 28, 40 44, 40 70"
-                stroke="#ffffff"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-dasharray="16 80"
-                class="otg-pulse-mob"
-              />
+          <!-- Mobile Vertical Braided USB-C OTG Cable (seamless bridge with OTG inline pill, zero air gap) -->
+          <div class="relative z-30 flex sm:hidden flex-col items-center -mt-1 -mb-3 h-20 w-24 pointer-events-none">
+            <svg viewBox="0 0 80 84" class="h-full w-full overflow-visible" fill="none">
+              <path d="M 40 0 L 40 84" stroke="rgba(0,0,0,0.65)" stroke-width="7" stroke-linecap="round" />
+              <path d="M 40 0 L 40 84" stroke="#2c2c34" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M 40 0 L 40 84" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-linecap="round" />
+              <path d="M 40 0 L 40 84" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-dasharray="16 84" class="otg-pulse-mob" />
             </svg>
+            <span class="absolute top-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-[#121216] px-2.5 py-0.5 font-mono text-[8.5px] tracking-wider text-zinc-300 shadow-lg">
+              USB-C OTG
+            </span>
           </div>
 
-          <!-- Desktop Curved Braided USB-C OTG Cable connecting Phone bottom -> DC-S5 side -->
-          <div class="relative z-10 hidden sm:block self-stretch -ml-2 -mr-4 w-28 pointer-events-none">
-            <svg viewBox="0 0 120 440" class="h-full w-full overflow-visible" fill="none">
+          <!-- Desktop Curved Braided USB-C OTG Cable (z-30 in front of grip, plugging DEAD-CENTER into real SS CHARGE port!) -->
+          <div class="relative z-30 hidden sm:block self-stretch -ml-2 -mr-8 w-32 pointer-events-none">
+            <svg viewBox="0 0 130 440" class="h-full w-full overflow-visible" fill="none">
               <!-- Soft shadow under cable -->
               <path
-                d="M -136 446 C -136 488, 28 484, 52 350 C 72 240, 88 225, 138 225"
-                stroke="rgba(0,0,0,0.65)"
-                stroke-width="7"
+                d="M -136 446 C -136 498, 62 498, 154 440 C 216 400, 232 316, 259 306"
+                stroke="rgba(0,0,0,0.7)"
+                stroke-width="7.5"
                 stroke-linecap="round"
               />
               <!-- Matte black braided USB-C cable -->
               <path
-                d="M -136 446 C -136 488, 28 484, 52 350 C 72 240, 88 225, 138 225"
+                d="M -136 446 C -136 498, 62 498, 154 440 C 216 400, 232 316, 259 306"
                 stroke="#2c2c34"
                 stroke-width="4.5"
                 stroke-linecap="round"
               />
               <!-- Subtle specular highlight on cable -->
               <path
-                d="M -136 446 C -136 488, 28 484, 52 350 C 72 240, 88 225, 138 225"
-                stroke="rgba(255,255,255,0.22)"
+                d="M -136 446 C -136 498, 62 498, 154 440 C 216 400, 232 316, 259 306"
+                stroke="rgba(255,255,255,0.24)"
                 stroke-width="1"
                 stroke-linecap="round"
               />
               <!-- Animated data pulse gliding through USB-C cable -->
               <path
                 id="otg-cable-pulse"
-                d="M -136 446 C -136 488, 28 484, 52 350 C 72 240, 88 225, 138 225"
+                d="M -136 446 C -136 498, 62 498, 154 440 C 216 400, 232 316, 259 306"
                 stroke="#ffffff"
                 stroke-width="2"
                 stroke-linecap="round"
-                stroke-dasharray="32 520"
+                stroke-dasharray="34 620"
                 class="otg-pulse-path"
               />
+              <!-- Realistic matte-black USB-C connector head seated dead-center in the SS CHARGE port -->
+              <rect x="251" y="298" width="16" height="16" rx="3.5" fill="#1e1e24" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+              <circle cx="259" cy="306" r="2.5" fill="#34d399" />
             </svg>
           </div>
 
-          <!-- Real Connected DC-S5 Camera on the Right (enters from right) -->
+          <!-- Real Connected DC-S5 USB-C Port Side on the Right (enters from right) -->
           <div class="reveal-right relative z-20 flex flex-col items-center">
-            <div class="camera-studio-glow relative p-2">
+            <div class="relative p-1 sm:p-2">
               <img
-                src="/images/dc-s5-front.webp?v=3"
-                alt="Panasonic LUMIX DC-S5 connected via USB-C OTG"
-                class="h-44 sm:h-52 w-auto object-contain drop-shadow-[0_24px_44px_rgba(0,0,0,0.88)] select-none"
+                src="/images/dc-s5-usb-side.webp"
+                alt="Panasonic LUMIX DC-S5 USB-C Port Side connected via OTG"
+                class="h-56 sm:h-72 w-auto object-contain drop-shadow-[0_24px_44px_rgba(0,0,0,0.82)] select-none"
                 loading="lazy"
+                decoding="async"
               />
+              <!-- Subtle glowing link indicator right on the real SS CHARGE USB-C port -->
+              <span class="pointer-events-none absolute left-[63%] top-[78%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/85 shadow-[0_0_12px_#34d399] animate-pulse"></span>
               <span
                 id="otg-cam-badge"
-                class="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-400/35 bg-[#0a130e]/95 px-2.5 py-0.5 font-mono text-[9.5px] text-emerald-400"
+                class="absolute -bottom-8 sm:-bottom-9 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-400/35 bg-[#0a130e]/95 px-2.5 py-0.5 font-mono text-[9.5px] text-emerald-400 shadow-lg"
               >
                 {isZh ? 'USB-C 已连接 · 6K 已解锁' : 'USB-C LINKED · 6K ACTIVE'}
               </span>
@@ -247,14 +234,21 @@ const { lumixTool } = await getLatestReleases();
 
       <!-- Right: Ultra-Concise Copy + Platform Badges -->
       <div class="reveal lg:col-span-5 space-y-5 sm:space-y-6">
-        <div class="space-y-2.5 sm:space-y-3">
-          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
-            {isZh ? '不用懂代码，手机插线就行。' : 'No code. Just plug in your phone.'}
+        <div class="space-y-3">
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] leading-[1.18]">
+            {isZh ? (
+              <>
+                <span class="inline-block">一根数据线，</span>
+                <span class="inline-block">手机直连即刻生效。</span>
+              </>
+            ) : (
+              'One cable. Instant phone control.'
+            )}
           </h2>
           <p class="text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
             {isZh
-              ? '安卓 OTG 或电脑直连相机，免刷机体验 6K 与实时 LUT，也能一键装好 Luminol。'
-              : 'Connect via Android OTG or desktop to try 6K & Real-Time LUTs without flashing, or install Luminol in one click.'}
+              ? 'LumixTool 支持 Android OTG、Windows 与 macOS。既可免刷机临时解锁 6K 与实时 LUT，也能图形化一键备份并部署 Luminol。'
+              : 'LumixTool runs offline on Android OTG, Windows, and macOS — try zero-flash 6K & Real-Time LUTs or deploy Luminol with one guided click.'}
           </p>
         </div>
 
@@ -291,7 +285,7 @@ const { lumixTool } = await getLatestReleases();
 <style>
   @keyframes otgFlow {
     0% {
-      stroke-dashoffset: 552;
+      stroke-dashoffset: 654;
       opacity: 0;
     }
     15% {
