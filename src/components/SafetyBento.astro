@@ -9,11 +9,11 @@ const { locale } = Astro.props;
 const isZh = locale === 'zh';
 ---
 
-<section class="border-t border-[var(--border-subtle)]">
-  <div class="reveal mx-auto max-w-[1200px] px-4 sm:px-10 py-16 sm:py-28">
+<section id="safety-bento" class="border-t border-[var(--border-subtle)] overflow-hidden">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-10 py-16 sm:py-28">
     <div class="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12">
       <!-- Left: Concise 3-Line Safety Promises -->
-      <div class="lg:col-span-5 space-y-5 sm:space-y-6">
+      <div class="reveal-left lg:col-span-5 space-y-5 sm:space-y-6">
         <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
           {isZh ? '随时可退回原厂，放心拍你的片。' : 'Always reversible. Shoot without worry.'}
         </h2>
@@ -35,8 +35,8 @@ const isZh = locale === 'zh';
       </div>
 
       <!-- Right: Physical Camera SD-Slot Cross-Section Eject Interactive Demo -->
-      <div class="lg:col-span-7">
-        <div class="spotlight-card rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-8">
+      <div class="reveal-right lg:col-span-7">
+        <div id="safety-sd-box" class="spotlight-card hover-lift rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
             <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11.5px]">
               <span id="slot-led" class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
@@ -127,15 +127,18 @@ const isZh = locale === 'zh';
     });
 
     let inserted = true;
+    let manualLocked = false;
     const btn = document.getElementById('slot-eject-btn');
     const card = document.getElementById('slot-sd-card');
+    const box = document.getElementById('safety-sd-box');
     const led = document.getElementById('slot-led');
     const statusText = document.getElementById('slot-status-text');
     const bodyMode = document.getElementById('slot-body-mode');
     const bodySub = document.getElementById('slot-body-sub');
 
-    function toggle() {
-      inserted = !inserted;
+    function setInserted(next) {
+      if (inserted === next) return;
+      inserted = next;
       if (card) {
         card.classList.toggle('is-ejected', !inserted);
       }
@@ -151,8 +154,8 @@ const isZh = locale === 'zh';
       }
       if (led) {
         led.className = inserted
-          ? 'h-2 w-2 rounded-full bg-emerald-400'
-          : 'h-2 w-2 rounded-full bg-zinc-400';
+          ? 'h-2 w-2 shrink-0 rounded-full bg-emerald-500'
+          : 'h-2 w-2 shrink-0 rounded-full bg-zinc-400';
       }
       if (statusText) {
         statusText.textContent = inserted
@@ -167,12 +170,50 @@ const isZh = locale === 'zh';
       if (bodySub) {
         bodySub.textContent = inserted ? 'A:\\S5_DK.BIN' : 'OFFICIAL V2.90';
         bodySub.className = inserted
-          ? 'font-mono text-[10px] text-emerald-400'
-          : 'font-mono text-[10px] text-zinc-400';
+          ? 'font-mono text-[9px] sm:text-[10px] text-emerald-400'
+          : 'font-mono text-[9px] sm:text-[10px] text-zinc-400';
       }
     }
 
-    btn?.addEventListener('click', toggle);
-    card?.addEventListener('click', toggle);
+    // Scroll-driven automatic SD eject as user scrolls past the slot!
+    let sdTicking = false;
+    function syncSdWithScroll() {
+      sdTicking = false;
+      if (manualLocked || !box) return;
+      const r = box.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const center = r.top + r.height * 0.5;
+      // Above 54% of viewport -> eject SD card automatically; scroll back up -> slide back in!
+      setInserted(center > vh * 0.54);
+    }
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!sdTicking) {
+          sdTicking = true;
+          requestAnimationFrame(syncSdWithScroll);
+        }
+      },
+      { passive: true }
+    );
+
+    // Desktop hover-to-eject preview
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (canHover && box) {
+      box.addEventListener('pointerenter', () => {
+        if (!manualLocked) setInserted(false);
+      });
+      box.addEventListener('pointerleave', () => {
+        if (!manualLocked) syncSdWithScroll();
+      });
+    }
+
+    const manualToggle = () => {
+      manualLocked = true;
+      setInserted(!inserted);
+    };
+    btn?.addEventListener('click', manualToggle);
+    card?.addEventListener('click', manualToggle);
   })();
 </script>

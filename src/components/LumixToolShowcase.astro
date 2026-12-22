@@ -11,14 +11,14 @@ const isZh = locale === 'zh';
 const { lumixTool } = await getLatestReleases();
 ---
 
-<section class="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/35">
-  <div class="reveal mx-auto max-w-[1200px] px-4 sm:px-10 py-16 sm:py-28">
+<section id="lumixtool-showcase" class="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/35 overflow-hidden">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-10 py-16 sm:py-28">
     <div class="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12">
       <!-- Left: Lifelike Dark-Mode Smartphone (LumixTool Mobile) + USB-C OTG Cable + Real DC-S5 -->
       <div class="lg:col-span-7 flex flex-col items-center justify-center sm:pb-8">
-        <div class="relative flex flex-col sm:flex-row items-center justify-center gap-0 w-full max-w-[660px]">
-          <!-- Realistic Titanium Dark Smartphone Bezel -->
-          <div class="relative z-20 w-full max-w-[288px] shrink-0 rounded-[40px] border-[2px] border-white/18 bg-gradient-to-b from-[#232329] via-[#121216] to-[#1a1a20] p-[9px] shadow-[0_32px_70px_rgba(0,0,0,0.85)]">
+        <div id="otg-demo-stage" class="relative flex flex-col sm:flex-row items-center justify-center gap-0 w-full max-w-[660px]">
+          <!-- Realistic Titanium Dark Smartphone Bezel (enters from left, pauses auto-demo on hover) -->
+          <div id="otg-phone-mockup" class="reveal-left hover-lift relative z-20 w-full max-w-[288px] shrink-0 rounded-[40px] border-[2px] border-white/18 bg-gradient-to-b from-[#232329] via-[#121216] to-[#1a1a20] p-[9px] shadow-[0_32px_70px_rgba(0,0,0,0.85)]">
             <!-- Side hardware buttons -->
             <span class="pointer-events-none absolute -right-[3px] top-24 h-12 w-[2.5px] rounded-r bg-white/20"></span>
             <span class="pointer-events-none absolute -left-[3px] top-20 h-7 w-[2.5px] rounded-l bg-white/20"></span>
@@ -225,8 +225,8 @@ const { lumixTool } = await getLatestReleases();
             </svg>
           </div>
 
-          <!-- Real Connected DC-S5 Camera on the Right -->
-          <div class="relative z-20 flex flex-col items-center">
+          <!-- Real Connected DC-S5 Camera on the Right (enters from right) -->
+          <div class="reveal-right relative z-20 flex flex-col items-center">
             <div class="camera-studio-glow relative p-2">
               <img
                 src="/images/dc-s5-front.webp?v=3"
@@ -246,7 +246,7 @@ const { lumixTool } = await getLatestReleases();
       </div>
 
       <!-- Right: Ultra-Concise Copy + Platform Badges -->
-      <div class="lg:col-span-5 space-y-5 sm:space-y-6">
+      <div class="reveal lg:col-span-5 space-y-5 sm:space-y-6">
         <div class="space-y-2.5 sm:space-y-3">
           <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
             {isZh ? '不用懂代码，手机插线就行。' : 'No code. Just plug in your phone.'}
@@ -341,8 +341,9 @@ const { lumixTool } = await getLatestReleases();
     const lutBtn = document.getElementById('mob-lut-btn');
     const lutSub = document.getElementById('mob-lut-sub');
     const lutTag = document.getElementById('mob-lut-tag');
-    lutBtn?.addEventListener('click', () => {
-      lutOn = !lutOn;
+
+    function setLut(next) {
+      lutOn = next;
       if (lutSub) {
         lutSub.textContent = lutOn
           ? isZh ? '已激活 · 机内 JPEG 直出' : 'Active · JPEG LUT Ready'
@@ -360,15 +361,16 @@ const { lumixTool } = await getLatestReleases();
           ? isZh ? 'USB-C 已写入 · 实时 LUT 已激活' : 'USB-C SENT · REAL-TIME LUT ON'
           : isZh ? 'USB-C 已连接 · 6K 已解锁' : 'USB-C LINKED · 6K ACTIVE'
       );
-    });
+    }
 
     // 2. Mobile 6K Open Gate toggle
     let ogOn = true;
     const ogBtn = document.getElementById('mob-6k-btn');
     const ogSub = document.getElementById('mob-6k-sub');
     const ogTag = document.getElementById('mob-6k-tag');
-    ogBtn?.addEventListener('click', () => {
-      ogOn = !ogOn;
+
+    function setOg(next) {
+      ogOn = next;
       if (ogSub) {
         ogSub.textContent = ogOn
           ? isZh ? '已开启 · 6K / 不限时' : 'Active · 6K / Unlimited'
@@ -386,18 +388,29 @@ const { lumixTool } = await getLatestReleases();
           ? isZh ? 'USB-C 已写入 · 6K 片门已解锁' : 'USB-C SENT · 6K OPEN GATE ON'
           : isZh ? 'USB-C 已还原 · 原厂模式' : 'USB-C RESTORED · STOCK MODE'
       );
-    });
+    }
 
     // 3. Mobile One-Click SD Extension / Luminol Deploy
     const instBtn = document.getElementById('mob-install-btn');
     const instSub = document.getElementById('mob-install-sub');
     const instBar = document.getElementById('mob-install-bar');
     let running = false;
-    instBtn?.addEventListener('click', () => {
-      if (running || !instBar || !instSub) return;
+
+    function resetInstallUI() {
+      if (instBar) instBar.style.width = '0%';
+      if (instSub) {
+        instSub.textContent = isZh ? '自动备份校准 · 写入插件' : 'Auto backup · stage plugins';
+        instSub.className = 'mt-0.5 text-[9.5px] text-zinc-400';
+      }
+      if (instBtn) instBtn.textContent = isZh ? '部署' : 'Run';
+    }
+
+    function runInstallDemo() {
+      if (running || !instBar || !instSub || !instBtn) return;
       running = true;
       instBtn.textContent = '...';
       instBar.style.width = '35%';
+      instSub.className = 'mt-0.5 text-[9.5px] text-zinc-300';
       instSub.textContent = isZh ? '1/3 备份 512 KiB 原厂校准...' : '1/3 Backing up EEPROM...';
       setBadge(isZh ? 'USB-C 正在备份机身校准...' : 'USB-C BACKING UP EEPROM...');
 
@@ -415,6 +428,70 @@ const { lumixTool } = await getLatestReleases();
         setBadge(isZh ? '✓ Luminol 部署就绪' : '✓ LUMINOL READY');
         running = false;
       }, 1350);
+    }
+
+    // Auto-playing scroll-triggered demo (pauses cleanly when hovered or manually clicked!)
+    let autoPaused = false;
+    let manualTakeover = false;
+    let stepIndex = 0;
+    let demoTimer = 0;
+    const phoneEl = document.getElementById('otg-phone-mockup');
+    const sectionEl = document.getElementById('lumixtool-showcase');
+
+    function tickAutoDemo() {
+      if (autoPaused || manualTakeover) return;
+      stepIndex = (stepIndex + 1) % 3;
+      if (stepIndex === 0) {
+        resetInstallUI();
+        setLut(false);
+        setOg(true);
+      } else if (stepIndex === 1) {
+        setLut(true);
+      } else if (stepIndex === 2) {
+        runInstallDemo();
+      }
+    }
+
+    if (sectionEl && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (!demoTimer && !manualTakeover) {
+                setTimeout(() => {
+                  if (!autoPaused && !manualTakeover) tickAutoDemo();
+                }, 700);
+                demoTimer = window.setInterval(tickAutoDemo, 3200);
+              }
+            } else if (demoTimer) {
+              clearInterval(demoTimer);
+              demoTimer = 0;
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      io.observe(sectionEl);
+    }
+
+    phoneEl?.addEventListener('pointerenter', () => {
+      autoPaused = true;
+    });
+    phoneEl?.addEventListener('pointerleave', () => {
+      autoPaused = false;
+    });
+
+    lutBtn?.addEventListener('click', () => {
+      manualTakeover = true;
+      setLut(!lutOn);
+    });
+    ogBtn?.addEventListener('click', () => {
+      manualTakeover = true;
+      setOg(!ogOn);
+    });
+    instBtn?.addEventListener('click', () => {
+      manualTakeover = true;
+      runInstallDemo();
     });
   })();
 </script>

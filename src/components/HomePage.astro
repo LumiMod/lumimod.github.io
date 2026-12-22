@@ -433,19 +433,20 @@ const copy = isZh
         heroCallouts.forEach((el) => el.classList.add('is-engaged'));
       }
 
-      // 2. Subtle editorial scroll reveals
-      const reveals = document.querySelectorAll('.reveal');
+      // 2. Bi-directional editorial scroll entrance & exit reveals
+      const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
       if (!reduced && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
+              } else if (entry.boundingClientRect.top > window.innerHeight * 0.92 || entry.boundingClientRect.bottom < 0) {
+                entry.target.classList.remove('is-visible');
               }
             });
           },
-          { threshold: 0.12 }
+          { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
         );
         reveals.forEach((el) => io.observe(el));
       } else {

@@ -7,50 +7,39 @@ interface Props {
 
 const { locale } = Astro.props;
 const isZh = locale === 'zh';
-
-const tabs = isZh
-  ? [
-      { id: 'lut', label: '实时 LUT', code: 'lut17.s5p' },
-      { id: 'hdr', label: '机内 HDR', code: 'hdrgm.s5p' },
-      { id: 'opengate', label: '6K 片门全开', code: 'v_patch.s5p' },
-      { id: 'scopes', label: '示波器与红框', code: 'wfm · cinhud' },
-    ]
-  : [
-      { id: 'lut', label: '3D LUT', code: 'lut17.s5p' },
-      { id: 'hdr', label: 'HDR Gain Map', code: 'hdrgm.s5p' },
-      { id: 'opengate', label: '6K Open Gate', code: 'v_patch.s5p' },
-      { id: 'scopes', label: 'Scopes & HUD', code: 'wfm · cinhud' },
-    ];
 ---
 
 <section id="luminol-stage" class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)]">
-  <div class="reveal mx-auto max-w-[1240px] px-4 sm:px-10 py-16 sm:py-28">
+  <div class="mx-auto max-w-[1240px] px-4 sm:px-10 py-14 sm:py-28">
     <!-- Section Header -->
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="reveal flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
-        {isZh ? '直接在机背屏幕上，试一试 Luminol。' : 'Try Luminol directly on the DC-S5.'}
+        {isZh ? '向下滚动，在机背屏幕上逐项体验 Luminol。' : 'Scroll to experience Luminol on the DC-S5.'}
       </h2>
 
       <a
         href={localizePath('/plugins', locale)}
-        class="shrink-0 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+        class="group shrink-0 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
       >
         <span>{isZh ? '全部 13 个插件' : 'All 13 plugins'}</span>
-        <span aria-hidden="true">→</span>
+        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
       </a>
     </div>
 
-    <!-- Main Interactive Stage -->
-    <div class="mt-8 sm:mt-12 grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12">
-      <!-- Left: Real DC-S5 Rear Camera with Live Interactive LCD -->
-      <div class="lg:col-span-7 flex flex-col items-center">
-        <div class="camera-studio-glow relative w-full max-w-[660px] py-2 select-none">
-          <div class="relative w-full">
-            <!-- Real Transparent DC-S5 Rear Body -->
+    <!-- Scrollytelling Grid: Sticky Real DC-S5 Camera (Desktop Left + Mobile Top) + 4 Scroll Chapters -->
+    <div class="mt-6 sm:mt-14 grid grid-cols-1 items-start gap-6 lg:gap-12 lg:grid-cols-12">
+      <!-- Sticky Real DC-S5 Camera Stage -->
+      <div class="sticky top-[56px] sm:top-[64px] lg:top-24 z-30 lg:col-span-7 -mx-4 px-4 py-2.5 lg:mx-0 lg:px-0 lg:py-0 bg-[var(--bg-base)]/92 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border-b border-[var(--border-subtle)] lg:border-b-0">
+        <div
+          id="rear-camera-stage"
+          class="camera-studio-glow camera-stage relative mx-auto w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[660px] py-1 lg:py-2 select-none"
+        >
+          <div id="rear-camera-wrap" class="camera-tilt relative w-full">
+            <!-- Real High-Res Official DC-S5 Rear Body -->
             <img
               src="/images/dc-s5-back.webp?v=3"
               alt="Panasonic LUMIX DC-S5 Interactive Rear Simulator"
-              class="w-full h-auto block object-contain drop-shadow-[0_32px_60px_rgba(0,0,0,0.85)] pointer-events-none"
+              class="w-full h-auto block object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)] pointer-events-none"
               loading="lazy"
               decoding="async"
             />
@@ -67,10 +56,10 @@ const tabs = isZh
                 alt="DC-S5 Live View Base"
                 loading="lazy"
                 decoding="async"
-                class="absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-300 pointer-events-none"
+                class="absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-500 pointer-events-none"
               />
 
-              <!-- Graded Overlay Layer (Clipped for LUT Split) -->
+              <!-- Graded Overlay Layer (Clipped for Scroll-Driven / Draggable LUT Split) -->
               <img
                 id="lcd-img-graded"
                 src="/images/sample-scene.webp"
@@ -80,7 +69,7 @@ const tabs = isZh
                 class="absolute inset-0 h-full w-full object-cover transition-[filter,opacity] duration-200 pointer-events-none"
               />
 
-              <!-- Real Unfiltered Ultra HDR Gain Map JPEG Layer (triggers true hardware HDR peak luminance on HDR displays) -->
+              <!-- Real Unfiltered Ultra HDR Gain Map JPEG Layer -->
               <img
                 id="lcd-img-real-hdr"
                 src="/images/sample-scene-hdr.jpg"
@@ -91,38 +80,38 @@ const tabs = isZh
                 class="hidden absolute inset-0 h-full w-full object-cover pointer-events-none"
               />
 
-              <!-- Subtle HDR Specular Glow Layer -->
+              <!-- Subtle HDR Specular Glow Layer (SDR fallback visual hint) -->
               <div
                 id="lcd-hdr-glow"
-                class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 mix-blend-screen"
+                class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 mix-blend-screen"
                 style="background: radial-gradient(ellipse 65% 40% at 55% 28%, rgba(255,214,155,0.34) 0%, rgba(255,180,100,0.08) 45%, transparent 75%);"
               ></div>
 
-              <!-- Open Gate 16:9 Letterbox Mattes (retract smoothly in 6K 3:2 Open Gate) -->
+              <!-- Open Gate 16:9 Letterbox Mattes (physically retract on scroll!) -->
               <div
                 id="lcd-matte-top"
-                class="pointer-events-none absolute inset-x-0 top-0 h-0 bg-black/95 transition-[height] duration-500 ease-out"
+                class="pointer-events-none absolute inset-x-0 top-0 h-0 bg-black/95 transition-[height] duration-300 ease-out"
               ></div>
               <div
                 id="lcd-matte-bottom"
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-0 bg-black/95 transition-[height] duration-500 ease-out"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-0 bg-black/95 transition-[height] duration-300 ease-out"
               ></div>
 
               <!-- Optional Crop Guides (2.39:1 / 9:16 in Open Gate mode) -->
               <div
                 id="lcd-guide-239"
-                class="pointer-events-none absolute inset-x-0 top-[18%] bottom-[18%] border-y border-dashed border-white/60 opacity-0 transition-opacity duration-250"
+                class="pointer-events-none absolute inset-x-0 top-[18%] bottom-[18%] border-y border-dashed border-white/60 opacity-0 transition-opacity duration-300"
               >
-                <span class="absolute right-1.5 -top-3.5 bg-black/70 px-1 font-mono text-[8px] text-white/80">2.39:1</span>
+                <span class="absolute right-1.5 -top-3.5 bg-black/70 px-1 font-mono text-[7px] sm:text-[8px] text-white/80">2.39:1</span>
               </div>
               <div
                 id="lcd-guide-916"
-                class="pointer-events-none absolute inset-y-0 left-[31%] right-[31%] border-x border-dashed border-amber-300/75 opacity-0 transition-opacity duration-250"
+                class="pointer-events-none absolute inset-y-0 left-[31%] right-[31%] border-x border-dashed border-amber-300/75 opacity-0 transition-opacity duration-300"
               >
-                <span class="absolute left-1 top-1 bg-black/70 px-1 font-mono text-[8px] text-amber-200">9:16</span>
+                <span class="absolute left-1 top-1 bg-black/70 px-1 font-mono text-[7px] sm:text-[8px] text-amber-200">9:16</span>
               </div>
 
-              <!-- Draggable LUT Split Slider Handle -->
+              <!-- Draggable / Scroll-Driven LUT Split Slider -->
               <div
                 id="lcd-split-zone"
                 class="absolute inset-0 z-20 cursor-ew-resize touch-none"
@@ -150,13 +139,13 @@ const tabs = isZh
               <!-- REC Tally Border (cinhud.s5p) -->
               <div
                 id="lcd-rec-border"
-                class="pointer-events-none absolute inset-0 z-10 border-[3px] border-[#e12d2d] opacity-0 transition-opacity duration-200"
+                class="pointer-events-none absolute inset-0 z-10 border-[3px] border-[#e12d2d] opacity-0 transition-opacity duration-300"
               ></div>
 
               <!-- Hardware Waveform Overlay (wfm.s5p) -->
               <div
                 id="lcd-wfm"
-                class="pointer-events-none absolute right-1 sm:right-2 bottom-4 sm:bottom-6 z-10 w-[46%] sm:w-[44%] border border-white/25 bg-black/75 p-1 sm:p-1.5 opacity-0 transition-opacity duration-200"
+                class="pointer-events-none absolute right-1 sm:right-2 bottom-4 sm:bottom-6 z-10 w-[46%] sm:w-[44%] border border-white/25 bg-black/75 p-1 sm:p-1.5 opacity-0 transition-opacity duration-300"
               >
                 <div class="flex items-center justify-between font-mono text-[6px] sm:text-[7px] text-zinc-300">
                   <span>WFM · HW</span>
@@ -186,11 +175,11 @@ const tabs = isZh
                 id="lcd-osd"
                 class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/45 to-transparent px-1.5 sm:px-2.5 pb-1 sm:pb-1.5 pt-3 sm:pt-4 font-mono text-[7px] sm:text-[9px] text-white/90 transition-opacity duration-200"
               >
-                <span id="lcd-osd-left" class="truncate">6K 3:2 · 23.98p · LUT17</span>
-                <span id="lcd-osd-right" class="hidden sm:inline shrink-0 text-zinc-300">F1.4 · 1/500 · ISO 640</span>
+                <span id="lcd-osd-left" class="truncate">LUT17 · KODAK 2383</span>
+                <span id="lcd-osd-right" class="hidden sm:inline shrink-0 text-zinc-300">24MP JPEG · 450ms</span>
               </div>
 
-              <!-- Interactive In-Camera Luminol Menu Overlay (toggled by physical MENU/SET button) -->
+              <!-- Interactive In-Camera Luminol Menu Overlay -->
               <div
                 id="lcd-menu-overlay"
                 class="hidden absolute inset-0 z-30 flex flex-col justify-between bg-[#0a0b0e]/95 p-1.5 sm:p-3 font-mono text-[6.5px] sm:text-[10px] leading-tight text-zinc-200"
@@ -251,83 +240,75 @@ const tabs = isZh
           </div>
         </div>
 
-        <!-- Mobile-friendly tactile hardware key shortcuts -->
-        <div class="mt-2 flex sm:hidden items-center justify-center gap-2">
-          <button
-            id="btn-cam-menu-mob"
-            type="button"
-            class="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] active:scale-95 transition-transform"
-          >
-            MENU / SET
-          </button>
-          <button
-            id="btn-cam-disp-mob"
-            type="button"
-            class="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] active:scale-95 transition-transform"
-          >
-            DISP.
-          </button>
+        <!-- Compact 4-Step Live Progress Indicator + Mobile Hardware Key Pills -->
+        <div class="mt-2 flex items-center justify-between gap-2 max-w-[330px] sm:max-w-[460px] lg:max-w-[660px] mx-auto">
+          <div class="flex items-center gap-1.5" role="tablist" aria-label="Luminol chapters">
+            {['lut', 'hdr', 'opengate', 'scopes'].map((id, idx) => (
+              <button
+                type="button"
+                data-chapter-dot={id}
+                aria-label={`Chapter ${idx + 1}`}
+                class:list={[
+                  'h-1.5 rounded-full transition-all duration-300 cursor-pointer',
+                  idx === 0 ? 'w-7 bg-[var(--text-primary)]' : 'w-2.5 bg-[var(--border-strong)] hover:bg-[var(--text-secondary)]',
+                ]}
+              ></button>
+            ))}
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button
+              id="btn-cam-menu-mob"
+              type="button"
+              class="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[10px] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] active:scale-95 transition-all cursor-pointer"
+            >
+              MENU
+            </button>
+            <button
+              id="btn-cam-disp-mob"
+              type="button"
+              class="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] active:scale-95 transition-all cursor-pointer"
+            >
+              DISP.
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Right: Tactile Firmware Controls -->
-      <div class="lg:col-span-5 space-y-6">
-        <!-- 4-Mode Segmented Control -->
-        <div class="grid grid-cols-2 gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1.5" role="tablist">
-          {tabs.map((tab, i) => (
-            <button
-              type="button"
-              role="tab"
-              data-stage-tab={tab.id}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              class:list={[
-                'stage-tab-btn rounded-lg px-3.5 py-2.5 text-left transition-all duration-200 cursor-pointer',
-                i === 0
-                  ? 'bg-[var(--text-primary)] text-[var(--bg-base)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]',
-              ]}
-            >
-              <div class="text-[13.5px] font-medium leading-tight">{tab.label}</div>
-              <div class:list={['mt-0.5 font-mono text-[10px]', i === 0 ? 'opacity-65' : 'text-[var(--text-muted)]']}>
-                {tab.code}
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <!-- Panel 1: Real-Time 3D LUT Controls -->
-        <div data-stage-panel="lut" class="space-y-4 sm:space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-6">
-          <div>
-            <h3 class="text-[17px] font-semibold text-[var(--text-primary)]">
+      <!-- Right (Desktop) / Below Sticky Camera (Mobile): 4 Scroll-Driven Interactive Story Chapters -->
+      <div class="lg:col-span-5 space-y-6 sm:space-y-10 lg:space-y-24 lg:py-10">
+        <!-- Chapter 1: Real-Time 3D LUT -->
+        <article
+          data-story-chapter="lut"
+          class="story-chapter is-active rounded-2xl border bg-[var(--bg-elevated)] p-5 sm:p-6 space-y-4 cursor-pointer"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] font-semibold text-[var(--text-primary)]">
               {isZh ? '实时 3D LUT' : 'Real-Time 3D LUT'}
             </h3>
-            <p class="mt-1 text-[13.5px] text-[var(--text-secondary)]">
-              {isZh
-                ? 'SD 卡直读 .CUBE / .S5L，实时监看并直出 24MP JPEG。'
-                : 'Load .CUBE / .S5L from SD for live preview and 24MP JPEG output.'}
-            </p>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">lut17.s5p</span>
+          </div>
+          <p class="text-[14px] leading-relaxed text-[var(--text-secondary)]">
+            {isZh
+              ? 'SD 卡直读 .CUBE / .S5L，滚动自动拉开对比，支持悬停切换风格与实时调节强度。'
+              : 'Load .CUBE / .S5L directly from SD. Scroll to sweep the comparison, or hover presets below.'}
+          </p>
+
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+            <button type="button" data-lut-preset="2383" class="lut-preset-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] font-medium text-[var(--bg-base)] cursor-pointer transition-all">
+              Kodak 2383
+            </button>
+            <button type="button" data-lut-preset="chrome" class="lut-preset-btn rounded-lg border border-[var(--border-subtle)] px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-all">
+              Classic Chrome
+            </button>
+            <button type="button" data-lut-preset="mono" class="lut-preset-btn rounded-lg border border-[var(--border-subtle)] px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-all">
+              Leica Mono
+            </button>
           </div>
 
-          <div class="space-y-2.5">
-            <div class="font-mono text-[10.5px] uppercase tracking-wider text-[var(--text-muted)]">
-              {isZh ? '切换机内 LUT 风格' : 'SELECT LUT PROFILE'}
-            </div>
-            <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
-              <button type="button" data-lut-preset="2383" class="lut-preset-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] font-medium text-[var(--bg-base)] cursor-pointer transition-colors">
-                Kodak 2383
-              </button>
-              <button type="button" data-lut-preset="chrome" class="lut-preset-btn rounded-lg border border-[var(--border-subtle)] px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors">
-                Classic Chrome
-              </button>
-              <button type="button" data-lut-preset="mono" class="lut-preset-btn rounded-lg border border-[var(--border-subtle)] px-1.5 sm:px-2.5 py-2 font-mono text-[10px] sm:text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors">
-                Leica Mono
-              </button>
-            </div>
-          </div>
-
-          <div class="space-y-2">
+          <div class="space-y-1.5 pt-1">
             <div class="flex items-center justify-between font-mono text-[11px]">
-              <span class="text-[var(--text-muted)]">{isZh ? 'LUT 强度' : 'LUT OPACITY'}</span>
+              <span class="text-[var(--text-muted)]">{isZh ? 'LUT 强度' : 'OPACITY'}</span>
               <span id="lut-strength-val" class="text-[var(--text-primary)]">100%</span>
             </div>
             <input
@@ -339,26 +320,30 @@ const tabs = isZh
               class="w-full accent-[var(--text-primary)] cursor-pointer"
             />
           </div>
-        </div>
+        </article>
 
-        <!-- Panel 2: In-Camera HDR Gain Map Controls -->
-        <div data-stage-panel="hdr" class="hidden space-y-4 sm:space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-6">
-          <div>
-            <h3 class="text-[17px] font-semibold text-[var(--text-primary)]">
+        <!-- Chapter 2: Real Browser Hardware HDR -->
+        <article
+          data-story-chapter="hdr"
+          class="story-chapter rounded-2xl border bg-[var(--bg-elevated)] p-5 sm:p-6 space-y-4 cursor-pointer"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] font-semibold text-[var(--text-primary)]">
               {isZh ? '机内 HDR 增益图' : 'In-Camera HDR Gain Map'}
             </h3>
-            <p class="mt-1 text-[13.5px] text-[var(--text-secondary)]">
-              {isZh
-                ? '写入标准 Ultra HDR Gain Map，在 HDR 屏上呈现完整高光层次。'
-                : 'Writes standard Ultra HDR Gain Maps for true peak highlights.'}
-            </p>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">hdrgm.s5p</span>
           </div>
+          <p class="text-[14px] leading-relaxed text-[var(--text-secondary)]">
+            {isZh
+              ? '写入标准 Ultra HDR Gain Map，滚入即在支持的 HDR 屏幕上触发真实峰值高光。'
+              : 'Writes standard Ultra HDR Gain Maps that trigger true peak highlight luminance on HDR displays.'}
+          </p>
 
           <div class="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               data-hdr-mode="sdr"
-              class="hdr-mode-btn rounded-lg border border-[var(--border-subtle)] px-4 py-3 text-left transition-colors cursor-pointer"
+              class="hdr-mode-btn rounded-lg border border-[var(--border-subtle)] px-3.5 py-2.5 text-left transition-all cursor-pointer"
             >
               <div class="text-xs font-medium text-[var(--text-primary)]">{isZh ? '原厂 SDR' : 'Stock SDR'}</div>
               <div class="mt-0.5 font-mono text-[10px] text-[var(--text-muted)]">8-BIT · 100 NITS</div>
@@ -366,38 +351,41 @@ const tabs = isZh
             <button
               type="button"
               data-hdr-mode="hdr"
-              class="hdr-mode-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 text-left transition-colors cursor-pointer"
+              class="hdr-mode-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-3.5 py-2.5 text-left transition-all cursor-pointer"
             >
-              <div class="text-xs font-medium text-[var(--bg-base)]">{isZh ? 'Luminol HDR' : 'Luminol HDR'}</div>
+              <div class="text-xs font-medium text-[var(--bg-base)]">Luminol HDR</div>
               <div class="mt-0.5 font-mono text-[10px] text-[var(--bg-base)] opacity-70">GAIN MAP · +2.4 EV</div>
             </button>
           </div>
 
-          <!-- Live Hardware HDR Display Detection Status -->
-          <div id="hdr-cap-status" class="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2 font-mono text-[11px] text-[var(--text-secondary)]">
+          <div id="hdr-cap-status" class="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2 font-mono text-[10.5px] text-[var(--text-secondary)]">
             <span id="hdr-cap-dot" class="h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500"></span>
-            <span id="hdr-cap-text">{isZh ? '正在检测显示器动态范围...' : 'Detecting display dynamic range...'}</span>
+            <span id="hdr-cap-text">{isZh ? '正在检测屏幕动态范围...' : 'Detecting display range...'}</span>
           </div>
-        </div>
+        </article>
 
-        <!-- Panel 3: 6K 3:2 Open Gate Controls -->
-        <div data-stage-panel="opengate" class="hidden space-y-4 sm:space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-6">
-          <div>
-            <h3 class="text-[17px] font-semibold text-[var(--text-primary)]">
+        <!-- Chapter 3: 6K 3:2 Open Gate -->
+        <article
+          data-story-chapter="opengate"
+          class="story-chapter rounded-2xl border bg-[var(--bg-elevated)] p-5 sm:p-6 space-y-4 cursor-pointer"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] font-semibold text-[var(--text-primary)]">
               {isZh ? '6K 3:2 片门全开' : '6K 3:2 Open Gate'}
             </h3>
-            <p class="mt-1 text-[13.5px] text-[var(--text-secondary)]">
-              {isZh
-                ? '释放全画幅完整 3:2 高度（+33%），同时解除 30 分钟录制上限。'
-                : 'Full 3:2 sensor height (+33%) with no 30-minute recording cap.'}
-            </p>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">v_patch.s5p</span>
           </div>
+          <p class="text-[14px] leading-relaxed text-[var(--text-secondary)]">
+            {isZh
+              ? '滚动时上下黑边自动退开，释放全画幅完整 3:2 高度（+33%）并解除 30 分钟限制。'
+              : 'Watch the 16:9 letterbox retract as you scroll — unlocking +33% vertical height and unlimited recording.'}
+          </p>
 
           <div class="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               data-og-mode="169"
-              class="og-mode-btn rounded-lg border border-[var(--border-subtle)] px-4 py-3 text-left transition-colors cursor-pointer"
+              class="og-mode-btn rounded-lg border border-[var(--border-subtle)] px-3.5 py-2.5 text-left transition-all cursor-pointer"
             >
               <div class="text-xs font-medium text-[var(--text-primary)]">{isZh ? '原厂 4K 16:9' : 'Stock 4K 16:9'}</div>
               <div class="mt-0.5 font-mono text-[10px] text-[var(--text-muted)]">150M · 30m CAP</div>
@@ -405,42 +393,46 @@ const tabs = isZh
             <button
               type="button"
               data-og-mode="32"
-              class="og-mode-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 text-left transition-colors cursor-pointer"
+              class="og-mode-btn rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-3.5 py-2.5 text-left transition-all cursor-pointer"
             >
               <div class="text-xs font-medium text-[var(--bg-base)]">{isZh ? '6K 3:2 片门全开' : '6K 3:2 Open Gate'}</div>
               <div class="mt-0.5 font-mono text-[10px] text-[var(--bg-base)] opacity-70">+33% HEIGHT · ∞</div>
             </button>
           </div>
 
-          <div class="flex items-center gap-2 pt-1">
-            <span class="font-mono text-[10.5px] text-[var(--text-muted)]">{isZh ? '参考线：' : 'GUIDES:'}</span>
-            <button type="button" data-og-guide="239" class="og-guide-btn rounded-md border border-[var(--border-subtle)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer">
+          <div class="flex items-center gap-2 pt-0.5">
+            <span class="font-mono text-[10.5px] text-[var(--text-muted)]">{isZh ? '裁切线：' : 'GUIDES:'}</span>
+            <button type="button" data-og-guide="239" class="og-guide-btn rounded-md border border-[var(--border-subtle)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors">
               2.39:1
             </button>
-            <button type="button" data-og-guide="916" class="og-guide-btn rounded-md border border-[var(--border-subtle)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer">
+            <button type="button" data-og-guide="916" class="og-guide-btn rounded-md border border-[var(--border-subtle)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors">
               9:16
             </button>
           </div>
-        </div>
+        </article>
 
-        <!-- Panel 4: Hardware Scopes & Cinema HUD Controls -->
-        <div data-stage-panel="scopes" class="hidden space-y-4 sm:space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-6">
-          <div>
-            <h3 class="text-[17px] font-semibold text-[var(--text-primary)]">
+        <!-- Chapter 4: Hardware Scopes & REC Tally -->
+        <article
+          data-story-chapter="scopes"
+          class="story-chapter rounded-2xl border bg-[var(--bg-elevated)] p-5 sm:p-6 space-y-4 cursor-pointer"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] font-semibold text-[var(--text-primary)]">
               {isZh ? '硬件波形图与录制红框' : 'Hardware Scopes & REC Tally'}
             </h3>
-            <p class="mt-1 text-[13.5px] text-[var(--text-secondary)]">
-              {isZh
-                ? '零 CPU 负担硬件示波器，搭配 REC 红框与温控状态栏。'
-                : 'Zero-CPU hardware waveform paired with REC tally and thermals.'}
-            </p>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">wfm · cinhud</span>
           </div>
+          <p class="text-[14px] leading-relaxed text-[var(--text-secondary)]">
+            {isZh
+              ? '零 CPU 负担硬件示波器，搭配醒目录制红框与机身温控状态栏。'
+              : 'Zero-CPU hardware waveform paired with red REC tally border and live thermal readout.'}
+          </p>
 
           <div class="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               id="toggle-wfm-btn"
-              class="rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 text-left cursor-pointer transition-colors"
+              class="rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-3.5 py-2.5 text-left cursor-pointer transition-all"
             >
               <div class="text-xs font-medium text-[var(--bg-base)]">{isZh ? '硬件波形图' : 'HW Waveform'}</div>
               <div class="mt-0.5 font-mono text-[10px] text-[var(--bg-base)] opacity-70">wfm.s5p · ON</div>
@@ -448,13 +440,13 @@ const tabs = isZh
             <button
               type="button"
               id="toggle-rec-btn"
-              class="rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 text-left cursor-pointer transition-colors"
+              class="rounded-lg border border-[var(--text-primary)] bg-[var(--text-primary)] px-3.5 py-2.5 text-left cursor-pointer transition-all"
             >
               <div class="text-xs font-medium text-[var(--bg-base)]">{isZh ? 'REC 录制红框' : 'REC Tally Frame'}</div>
               <div class="mt-0.5 font-mono text-[10px] text-[var(--bg-base)] opacity-70">cinhud.s5p · ON</div>
             </button>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </div>
@@ -469,20 +461,18 @@ const tabs = isZh
     const hdrCapDot = document.getElementById('hdr-cap-dot');
     const hdrCapText = document.getElementById('hdr-cap-text');
     const isHdrDisplay = window.matchMedia('(dynamic-range: high)').matches;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     if (hdrCapDot && hdrCapText) {
       if (isHdrDisplay) {
         hdrCapDot.className = 'h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400';
-        hdrCapText.textContent = isZh
-          ? '已检测到 HDR 显示器 · 切换即触发真实 Ultra HDR 峰值亮度'
-          : 'HDR display detected · real Ultra HDR Gain Map active';
+        hdrCapText.textContent = isZh ? 'HDR 显示器已就绪 · 真实峰值高光激活' : 'HDR display ready · true peak highlights active';
       } else {
         hdrCapDot.className = 'h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500';
-        hdrCapText.textContent = isZh
-          ? '当前为 SDR 屏幕 · 已输出真实 Gain Map JPEG（HDR 屏可触发真 HDR 亮度）'
-          : 'SDR display · serving real Gain Map JPEG (view on HDR display for peak luminance)';
+        hdrCapText.textContent = isZh ? '当前为 SDR 屏 · 已嵌入真 Gain Map JPEG' : 'SDR display · real Ultra HDR Gain Map embedded';
       }
     }
+
     const matteTop = document.getElementById('lcd-matte-top');
     const matteBot = document.getElementById('lcd-matte-bottom');
     const guide239 = document.getElementById('lcd-guide-239');
@@ -497,8 +487,8 @@ const tabs = isZh
     const osdRight = document.getElementById('lcd-osd-right');
     const menuOverlay = document.getElementById('lcd-menu-overlay');
 
-    const tabs = Array.from(document.querySelectorAll('[data-stage-tab]'));
-    const panels = Array.from(document.querySelectorAll('[data-stage-panel]'));
+    const chapters = Array.from(document.querySelectorAll('[data-story-chapter]'));
+    const dots = Array.from(document.querySelectorAll('[data-chapter-dot]'));
     const lutPresetBtns = Array.from(document.querySelectorAll('[data-lut-preset]'));
     const lutSlider = document.getElementById('lut-strength-slider');
     const lutVal = document.getElementById('lut-strength-val');
@@ -513,10 +503,13 @@ const tabs = isZh
     const state = {
       tab: 'lut',
       split: 50,
+      userDraggedSplit: false,
+      userPickedOg: false,
       lutPreset: '2383',
       lutStrength: 100,
       hdrMode: 'hdr',
       ogMode: '32',
+      ogMattePct: 0,
       guide239: false,
       guide916: false,
       wfmOn: true,
@@ -540,18 +533,34 @@ const tabs = isZh
       },
     };
 
+    function syncActiveChapterUI(id) {
+      chapters.forEach((ch) => {
+        ch.classList.toggle('is-active', ch.getAttribute('data-story-chapter') === id);
+      });
+      dots.forEach((d) => {
+        const active = d.getAttribute('data-chapter-dot') === id;
+        d.className = active
+          ? 'h-1.5 w-7 rounded-full bg-[var(--text-primary)] transition-all duration-300 cursor-pointer'
+          : 'h-1.5 w-2.5 rounded-full bg-[var(--border-strong)] hover:bg-[var(--text-secondary)] transition-all duration-300 cursor-pointer';
+      });
+    }
+
     function renderCamera() {
       if (!imgBase || !imgGraded) return;
 
-      // Reset shared layers
       if (splitZone) splitZone.style.display = state.tab === 'lut' ? '' : 'none';
       if (imgRealHdr) imgRealHdr.classList.toggle('hidden', !(state.tab === 'hdr' && state.hdrMode === 'hdr'));
       if (hdrGlow) hdrGlow.style.opacity = state.tab === 'hdr' && state.hdrMode === 'hdr' && !isHdrDisplay ? '0.85' : '0';
+
       if (matteTop && matteBot) {
-        const crop = state.tab === 'opengate' && state.ogMode === '169';
-        matteTop.style.height = crop ? '13.5%' : '0%';
-        matteBot.style.height = crop ? '13.5%' : '0%';
+        let hPct = 0;
+        if (state.tab === 'opengate') {
+          hPct = state.userPickedOg ? (state.ogMode === '169' ? 13.5 : 0) : state.ogMattePct;
+        }
+        matteTop.style.height = `${hPct.toFixed(1)}%`;
+        matteBot.style.height = `${hPct.toFixed(1)}%`;
       }
+
       if (guide239) guide239.style.opacity = state.tab === 'opengate' && state.guide239 ? '1' : '0';
       if (guide916) guide916.style.opacity = state.tab === 'opengate' && state.guide916 ? '1' : '0';
       if (wfmBox) wfmBox.style.opacity = state.tab === 'scopes' && state.wfmOn ? '1' : '0';
@@ -582,12 +591,9 @@ const tabs = isZh
       } else if (state.tab === 'opengate') {
         imgBase.style.filter = 'contrast(1.08) saturate(1.08)';
         imgGraded.style.opacity = '0';
-        if (osdLeft) {
-          osdLeft.textContent = state.ogMode === '32' ? 'MOV 6K 3:2 OPEN GATE' : 'MOV 4K 16:9 STOCK';
-        }
-        if (osdRight) {
-          osdRight.textContent = state.ogMode === '32' ? '23.98p · 200M · ∞' : '23.98p · 150M · 30m CAP';
-        }
+        const is32 = state.userPickedOg ? state.ogMode === '32' : state.ogMattePct < 6;
+        if (osdLeft) osdLeft.textContent = is32 ? 'MOV 6K 3:2 OPEN GATE' : 'MOV 4K 16:9 STOCK';
+        if (osdRight) osdRight.textContent = is32 ? '23.98p · 200M · ∞' : '23.98p · 150M · 30m CAP';
       } else if (state.tab === 'scopes') {
         imgBase.style.filter = 'contrast(1.1) saturate(1.05)';
         imgGraded.style.opacity = '0';
@@ -599,29 +605,97 @@ const tabs = isZh
       if (menuOverlay) menuOverlay.classList.toggle('hidden', !state.menuOpen);
     }
 
-    // Tab switching
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-stage-tab');
-        if (!id) return;
+    function activateChapter(id) {
+      if (state.tab !== id) {
         state.tab = id;
         state.menuOpen = false;
-        tabs.forEach((t) => {
-          const active = t === btn;
-          t.setAttribute('aria-selected', String(active));
-          t.classList.toggle('bg-[var(--text-primary)]', active);
-          t.classList.toggle('text-[var(--bg-base)]', active);
-          t.classList.toggle('text-[var(--text-secondary)]', !active);
-          const sub = t.querySelector('div:last-child');
-          if (sub) {
-            sub.classList.toggle('opacity-65', active);
-            sub.classList.toggle('text-[var(--text-muted)]', !active);
-          }
-        });
-        panels.forEach((p) => {
-          p.classList.toggle('hidden', p.getAttribute('data-stage-panel') !== id);
-        });
+        syncActiveChapterUI(id);
         renderCamera();
+      }
+    }
+
+    // Continuous scroll choreography:
+    // - Picks whichever chapter is closest to the reading focal line (54% viewport on desktop, 68% on mobile below sticky camera)
+    // - Inside Chapter 1 (LUT): smoothly sweeps split line from 78% -> 18% as you scroll!
+    // - Inside Chapter 3 (Open Gate): smoothly retracts 16:9 black mattes from 13.5% -> 0% as you scroll!
+    let scrollTicking = false;
+    function updateFromScroll() {
+      scrollTicking = false;
+      const vh = window.innerHeight;
+      const isMobile = window.innerWidth < 1024;
+      const focalY = isMobile ? vh * 0.68 : vh * 0.5;
+
+      let bestCh = null;
+      let bestDist = Infinity;
+
+      chapters.forEach((ch) => {
+        const r = ch.getBoundingClientRect();
+        const center = r.top + r.height * 0.5;
+        const dist = Math.abs(center - focalY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestCh = ch;
+        }
+      });
+
+      if (!bestCh) return;
+      const section = document.getElementById('luminol-stage');
+      if (section) {
+        const sr = section.getBoundingClientRect();
+        if (sr.bottom < 0 || sr.top > vh) return;
+      }
+
+      const id = bestCh.getAttribute('data-story-chapter');
+      if (id) activateChapter(id);
+
+      const r = bestCh.getBoundingClientRect();
+      // Progress 0 -> 1 as chapter moves from below focal line to above focal line
+      const rawP = (focalY + r.height * 0.65 - (r.top + r.height * 0.5)) / (r.height * 1.3);
+      const p = Math.max(0, Math.min(1, rawP));
+
+      if (id === 'lut' && !state.userDraggedSplit) {
+        state.split = Math.round(78 - p * 60);
+        renderCamera();
+      } else if (id === 'opengate' && !state.userPickedOg) {
+        // Starts cropped 16:9 (13.5%), smoothly opens to full 3:2 Open Gate (0%) by mid-chapter!
+        const openP = Math.max(0, Math.min(1, (p - 0.15) / 0.55));
+        state.ogMattePct = (1 - openP) * 13.5;
+        renderCamera();
+      }
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateFromScroll);
+        }
+      },
+      { passive: true }
+    );
+
+    // Click or hover chapter cards to preview/jump immediately
+    chapters.forEach((ch) => {
+      const id = ch.getAttribute('data-story-chapter');
+      ch.addEventListener('click', () => {
+        if (id) activateChapter(id);
+      });
+      if (canHover) {
+        ch.addEventListener('pointerenter', () => {
+          if (id) activateChapter(id);
+        });
+      }
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const id = dot.getAttribute('data-chapter-dot');
+        const target = chapters.find((c) => c.getAttribute('data-story-chapter') === id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (id) activateChapter(id);
+        }
       });
     });
 
@@ -631,6 +705,7 @@ const tabs = isZh
       const updateSplit = (clientX) => {
         const rect = splitZone.getBoundingClientRect();
         const pct = ((clientX - rect.left) / rect.width) * 100;
+        state.userDraggedSplit = true;
         state.split = Math.max(8, Math.min(92, Math.round(pct)));
         renderCamera();
       };
@@ -646,22 +721,31 @@ const tabs = isZh
       splitZone.addEventListener('pointercancel', () => (dragging = false));
     }
 
-    // LUT Presets & Strength
-    lutPresetBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const p = btn.getAttribute('data-lut-preset');
-        if (!p) return;
-        state.lutPreset = p;
-        lutPresetBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('border-[var(--text-primary)]', active);
-          b.classList.toggle('bg-[var(--text-primary)]', active);
-          b.classList.toggle('text-[var(--bg-base)]', active);
-          b.classList.toggle('border-[var(--border-subtle)]', !active);
-          b.classList.toggle('text-[var(--text-secondary)]', !active);
-        });
-        renderCamera();
+    // LUT Presets (click OR hover on desktop for effortless preview!)
+    function setLutPreset(btn) {
+      const p = btn.getAttribute('data-lut-preset');
+      if (!p) return;
+      state.tab = 'lut';
+      state.lutPreset = p;
+      syncActiveChapterUI('lut');
+      lutPresetBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-[var(--text-primary)]', active);
+        b.classList.toggle('bg-[var(--text-primary)]', active);
+        b.classList.toggle('text-[var(--bg-base)]', active);
+        b.classList.toggle('border-[var(--border-subtle)]', !active);
+        b.classList.toggle('text-[var(--text-secondary)]', !active);
       });
+      renderCamera();
+    }
+    lutPresetBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLutPreset(btn);
+      });
+      if (canHover) {
+        btn.addEventListener('pointerenter', () => setLutPreset(btn));
+      }
     });
 
     lutSlider?.addEventListener('input', () => {
@@ -670,54 +754,71 @@ const tabs = isZh
       renderCamera();
     });
 
-    // HDR Toggle
-    hdrBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const m = btn.getAttribute('data-hdr-mode');
-        if (!m) return;
-        state.hdrMode = m;
-        hdrBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('border-[var(--text-primary)]', active);
-          b.classList.toggle('bg-[var(--text-primary)]', active);
-          b.classList.toggle('border-[var(--border-subtle)]', !active);
-          const title = b.querySelector('div:first-child');
-          const sub = b.querySelector('div:last-child');
-          title?.classList.toggle('text-[var(--bg-base)]', active);
-          title?.classList.toggle('text-[var(--text-primary)]', !active);
-          sub?.classList.toggle('text-[var(--bg-base)]', active);
-          sub?.classList.toggle('opacity-70', active);
-          sub?.classList.toggle('text-[var(--text-muted)]', !active);
-        });
-        renderCamera();
+    // HDR Toggle (click or hover on desktop)
+    function setHdrMode(btn) {
+      const m = btn.getAttribute('data-hdr-mode');
+      if (!m) return;
+      state.tab = 'hdr';
+      state.hdrMode = m;
+      syncActiveChapterUI('hdr');
+      hdrBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-[var(--text-primary)]', active);
+        b.classList.toggle('bg-[var(--text-primary)]', active);
+        b.classList.toggle('border-[var(--border-subtle)]', !active);
+        const title = b.querySelector('div:first-child');
+        const sub = b.querySelector('div:last-child');
+        title?.classList.toggle('text-[var(--bg-base)]', active);
+        title?.classList.toggle('text-[var(--text-primary)]', !active);
+        sub?.classList.toggle('text-[var(--bg-base)]', active);
+        sub?.classList.toggle('opacity-70', active);
+        sub?.classList.toggle('text-[var(--text-muted)]', !active);
       });
+      renderCamera();
+    }
+    hdrBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setHdrMode(btn);
+      });
+      if (canHover) btn.addEventListener('pointerenter', () => setHdrMode(btn));
     });
 
     // Open Gate Mode & Crop Guides
-    ogBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const m = btn.getAttribute('data-og-mode');
-        if (!m) return;
-        state.ogMode = m;
-        ogBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('border-[var(--text-primary)]', active);
-          b.classList.toggle('bg-[var(--text-primary)]', active);
-          b.classList.toggle('border-[var(--border-subtle)]', !active);
-          const title = b.querySelector('div:first-child');
-          const sub = b.querySelector('div:last-child');
-          title?.classList.toggle('text-[var(--bg-base)]', active);
-          title?.classList.toggle('text-[var(--text-primary)]', !active);
-          sub?.classList.toggle('text-[var(--bg-base)]', active);
-          sub?.classList.toggle('opacity-70', active);
-          sub?.classList.toggle('text-[var(--text-muted)]', !active);
-        });
-        renderCamera();
+    function setOgMode(btn) {
+      const m = btn.getAttribute('data-og-mode');
+      if (!m) return;
+      state.tab = 'opengate';
+      state.userPickedOg = true;
+      state.ogMode = m;
+      syncActiveChapterUI('opengate');
+      ogBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-[var(--text-primary)]', active);
+        b.classList.toggle('bg-[var(--text-primary)]', active);
+        b.classList.toggle('border-[var(--border-subtle)]', !active);
+        const title = b.querySelector('div:first-child');
+        const sub = b.querySelector('div:last-child');
+        title?.classList.toggle('text-[var(--bg-base)]', active);
+        title?.classList.toggle('text-[var(--text-primary)]', !active);
+        sub?.classList.toggle('text-[var(--bg-base)]', active);
+        sub?.classList.toggle('opacity-70', active);
+        sub?.classList.toggle('text-[var(--text-muted)]', !active);
       });
+      renderCamera();
+    }
+    ogBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOgMode(btn);
+      });
+      if (canHover) btn.addEventListener('pointerenter', () => setOgMode(btn));
     });
 
     ogGuideBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.tab = 'opengate';
         const g = btn.getAttribute('data-og-guide');
         if (g === '239') state.guide239 = !state.guide239;
         if (g === '916') state.guide916 = !state.guide916;
@@ -749,19 +850,23 @@ const tabs = isZh
       }
     }
 
-    wfmBtn?.addEventListener('click', () => {
+    wfmBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.tab = 'scopes';
       state.wfmOn = !state.wfmOn;
       syncScopeBtn(wfmBtn, state.wfmOn, 'wfm.s5p');
       renderCamera();
     });
 
-    recBtn?.addEventListener('click', () => {
+    recBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.tab = 'scopes';
       state.recOn = !state.recOn;
       syncScopeBtn(recBtn, state.recOn, 'cinhud.s5p');
       renderCamera();
     });
 
-    // Physical camera buttons (MENU/SET & DISP.) + mobile shortcuts
+    // Physical camera buttons + mobile shortcuts
     const toggleMenu = () => {
       state.menuOpen = !state.menuOpen;
       renderCamera();

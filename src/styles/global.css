@@ -286,15 +286,95 @@ body.ceremony-done .hero-camera-reveal {
   transform: translateY(0);
 }
 
-/* Subtle editorial scroll reveal */
+/* Bi-directional editorial scroll entrance & exit reveals */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(-32px, 12px, 0) scale(0.97);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.reveal-left.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(32px, 12px, 0) scale(0.97);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Tactile hover lift & sheen for interactive cards/buttons */
+.hover-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+  html.light .hover-lift:hover {
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Active scrollytelling chapter card */
+.story-chapter {
+  opacity: 0.42;
+  transform: translate3d(0, 8px, 0) scale(0.985);
+  border-color: var(--border-subtle);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+.story-chapter.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.28);
+}
+html.light .story-chapter.is-active {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+}
+@media (hover: hover) and (pointer: fine) {
+  .story-chapter:hover {
+    opacity: 0.92;
+    border-color: var(--border-strong);
+  }
+  .story-chapter.is-active:hover {
+    opacity: 1;
+  }
 }
 
 /* Vercel-style monochrome pointer-tracking spotlight card */
