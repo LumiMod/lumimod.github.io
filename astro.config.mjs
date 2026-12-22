@@ -30,8 +30,28 @@ export default defineConfig({
       ],
       head: [
         {
+          tag: 'meta',
+          attrs: { property: 'og:type', content: 'website' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:site_name', content: 'LumiMod' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image', content: 'https://lumimod.win/og-cover.png' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:card', content: 'summary_large_image' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:image', content: 'https://lumimod.win/og-cover.png' },
+        },
+        {
           tag: 'script',
-          content: `if (!localStorage.getItem('starlight-theme')) { localStorage.setItem('starlight-theme', 'dark'); document.documentElement.dataset.theme = 'dark'; }`,
+          content: `(function(){var t=localStorage.getItem('lumimod-theme')||localStorage.getItem('starlight-theme')||'dark';localStorage.setItem('starlight-theme',t);localStorage.setItem('lumimod-theme',t);document.documentElement.dataset.theme=t;new MutationObserver(function(){var dt=document.documentElement.dataset.theme;if(dt==='light'||dt==='dark'){localStorage.setItem('lumimod-theme',dt);localStorage.setItem('starlight-theme',dt);}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();`,
         },
       ],
       customCss: ['./src/styles/starlight-custom.css'],

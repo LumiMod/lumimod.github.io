@@ -6,6 +6,7 @@ import LumixToolShowcase from './LumixToolShowcase.astro';
 import SafetyBento from './SafetyBento.astro';
 import FaqSection from './FaqSection.astro';
 import { localizePath, type Locale } from '../i18n/ui';
+import { getLatestReleases } from '../data/releases';
 
 interface Props {
   locale: Locale;
@@ -13,6 +14,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const isZh = locale === 'zh';
+const { lumixTool } = await getLatestReleases();
 
 const copy = isZh
   ? {
@@ -206,12 +208,15 @@ const copy = isZh
           <span aria-hidden="true">→</span>
         </a>
         <a
-          href="https://github.com/LumiMod/LumixTool/releases"
+          href={lumixTool.url}
           target="_blank"
           rel="noopener"
           class="inline-flex h-10 sm:h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 sm:px-7 text-[13.5px] sm:text-[14px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
         >
           <span>{copy.ctaSecondary}</span>
+          {lumixTool.tag && (
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">{lumixTool.tag}</span>
+          )}
         </a>
       </div>
     </div>

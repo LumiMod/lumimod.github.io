@@ -1,5 +1,6 @@
 ---
 import { localizePath, type Locale } from '../i18n/ui';
+import { getLatestReleases } from '../data/releases';
 
 interface Props {
   locale: Locale;
@@ -7,6 +8,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const isZh = locale === 'zh';
+const { lumixTool } = await getLatestReleases();
 ---
 
 <section class="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/35">
@@ -264,12 +266,13 @@ const isZh = locale === 'zh';
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
-            href="https://github.com/LumiMod/LumixTool/releases"
+            href={lumixTool.url}
             target="_blank"
             rel="noopener"
             class="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 text-[13.5px] font-medium text-[var(--bg-base)] transition-opacity hover:opacity-88"
           >
             <span>{isZh ? '下载 LumixTool' : 'Download LumixTool'}</span>
+            {lumixTool.tag && <span class="font-mono text-[11px] opacity-70">{lumixTool.tag}</span>}
             <span>↗</span>
           </a>
           <a
